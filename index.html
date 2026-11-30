@@ -9,14 +9,14 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF9F6'/%3E%3Cpath d='M32 10C33.8 23.2 40.8 30.2 54 32C40.8 33.8 33.8 40.8 32 54C30.2 40.8 23.2 33.8 10 32C23.2 30.2 30.2 23.2 32 10Z' fill='%23E39BB8'/%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff7ec'/%3E%3Cpath d='M32 10C33.8 23.2 40.8 30.2 54 32C40.8 33.8 33.8 40.8 32 54C30.2 40.8 23.2 33.8 10 32C23.2 30.2 30.2 23.2 32 10Z' fill='%23442f2a'/%3E%3C/svg%3E"
   />
 
-  <!-- Google Fonts: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <!-- Google Fonts: Instrument Serif (Writing) + Pinyon Script (Cursive) + JetBrains Mono (Labels) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Pinyon+Script&display=swap"
     rel="stylesheet"
   />
 
@@ -26,81 +26,91 @@
   <style>
     /* ==========================================================================
        DESIGN TOKENS & THEME VARIABLES
+       Palette: Grey Brown (#442f2a), Cream (#fff7ec), Blush (#f5cbd7), Noir (#070d0d)
        ========================================================================== */
     :root {
-      /* Light Mode: Warm Cream Editorial */
-      --bg-page: #FAF9F6;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F4F1EA;
-      --bg-glass: rgba(250, 249, 246, 0.78);
-      --border-hairline: rgba(44, 42, 41, 0.1);
-      --border-strong: rgba(44, 42, 41, 0.18);
-      --text-primary: #2C2A29;
-      --text-secondary: #6B6661;
-      --shadow-card: 0 14px 36px -16px rgba(44, 42, 41, 0.12);
+      /* Light Mode: Cream & Grey Brown Editorial */
+      --bg-page: #fff7ec;
+      --bg-card: #fffcf7;
+      --bg-subtle: #f6eadb;
+      --bg-glass: rgba(255, 247, 236, 0.84);
+      --border-hairline: rgba(68, 47, 42, 0.14);
+      --border-strong: rgba(68, 47, 42, 0.28);
+      --text-primary: #442f2a;
+      --text-secondary: rgba(68, 47, 42, 0.72);
+      --noir: #070d0d;
+      --shadow-card: 0 14px 36px -16px rgba(68, 47, 42, 0.16);
 
-      /* Default Pastel Accent: Blush Pink */
-      --accent: #E39BB8;
-      --accent-soft: rgba(227, 155, 184, 0.18);
-      --accent-ink: #8E4161;
+      /* Default Pastel Accent: Blush (#f5cbd7) */
+      --accent: #f5cbd7;
+      --accent-border: #e5aebf;
+      --accent-soft: rgba(245, 203, 215, 0.48);
+      --accent-ink: #442f2a;
 
       /* Typography */
       --font-serif: 'Instrument Serif', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Instrument Serif', Georgia, serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-hand: 'Pinyon Script', cursive;
     }
 
-    /* Warm Espresso Dark Mode */
+    /* Noir & Grey Brown Dark Mode */
     [data-mode="dark"] {
-      --bg-page: #1A1817;
-      --bg-card: #24211F;
-      --bg-subtle: #2D2926;
-      --bg-glass: rgba(26, 24, 23, 0.8);
-      --border-hairline: rgba(245, 241, 235, 0.1);
-      --border-strong: rgba(245, 241, 235, 0.2);
-      --text-primary: #F5F1EB;
-      --text-secondary: #A9A199;
-      --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.55);
+      --bg-page: #070d0d;
+      --bg-card: #442f2a;
+      --bg-subtle: #2b1e1b;
+      --bg-glass: rgba(7, 13, 13, 0.84);
+      --border-hairline: rgba(255, 247, 236, 0.15);
+      --border-strong: rgba(245, 203, 215, 0.34);
+      --text-primary: #fff7ec;
+      --text-secondary: rgba(255, 247, 236, 0.76);
+      --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.65);
     }
 
     /* 4-Dot Pastel Accent Presets */
     [data-accent="blush"] {
-      --accent: #E39BB8;
-      --accent-soft: rgba(227, 155, 184, 0.18);
-      --accent-ink: #8E4161;
+      --accent: #f5cbd7;
+      --accent-border: #e5aebf;
+      --accent-soft: rgba(245, 203, 215, 0.48);
+      --accent-ink: #442f2a;
     }
     [data-mode="dark"][data-accent="blush"] {
-      --accent-soft: rgba(227, 155, 184, 0.16);
-      --accent-ink: #F2BDD2;
+      --accent: #f5cbd7;
+      --accent-border: #f5cbd7;
+      --accent-soft: rgba(245, 203, 215, 0.2);
+      --accent-ink: #f5cbd7;
     }
 
     [data-accent="sage"] {
       --accent: #84A588;
-      --accent-soft: rgba(132, 165, 136, 0.18);
+      --accent-border: #84A588;
+      --accent-soft: rgba(132, 165, 136, 0.2);
       --accent-ink: #3E6043;
     }
     [data-mode="dark"][data-accent="sage"] {
-      --accent-soft: rgba(132, 165, 136, 0.16);
+      --accent-soft: rgba(132, 165, 136, 0.18);
       --accent-ink: #B3D1B7;
     }
 
     [data-accent="periwinkle"] {
       --accent: #8E9BE6;
-      --accent-soft: rgba(142, 155, 230, 0.18);
+      --accent-border: #8E9BE6;
+      --accent-soft: rgba(142, 155, 230, 0.2);
       --accent-ink: #47539E;
     }
     [data-mode="dark"][data-accent="periwinkle"] {
-      --accent-soft: rgba(142, 155, 230, 0.16);
+      --accent-soft: rgba(142, 155, 230, 0.18);
       --accent-ink: #C0C8F5;
     }
 
     [data-accent="butter"] {
       --accent: #D9B459;
-      --accent-soft: rgba(217, 180, 89, 0.2);
+      --accent-border: #D9B459;
+      --accent-soft: rgba(217, 180, 89, 0.22);
       --accent-ink: #7F6018;
     }
     [data-mode="dark"][data-accent="butter"] {
-      --accent-soft: rgba(217, 180, 89, 0.16);
+      --accent-soft: rgba(217, 180, 89, 0.18);
       --accent-ink: #EED591;
     }
 
@@ -110,20 +120,176 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
-      font-family: var(--font-sans);
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.01em;
       transition: background-color 0.3s ease, color 0.3s ease;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
+    /* Slightly bump Instrument Serif body sizes for effortless readability */
+    p, li {
+      font-size: 1.06rem;
+    }
+
     ::selection {
-      background-color: var(--accent-soft);
-      color: var(--text-primary);
+      background-color: var(--accent);
+      color: #070d0d;
     }
 
     .font-serif-editorial { font-family: var(--font-serif); }
     .font-mono-label { font-family: var(--font-mono); }
+    .font-handwritten { font-family: var(--font-hand); }
+
+    /* ==========================================================================
+       POLAROID SNAPSHOTS & 3D FLIP INTERACTION
+       ========================================================================== */
+    .polaroid-card {
+      perspective: 1100px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.2s;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+      z-index: 20;
+    }
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-card.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background-color: #fff7ec;
+      color: #442f2a;
+      padding: 10px 10px 38px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(68, 47, 42, 0.12);
+      box-shadow: 0 12px 28px -10px rgba(7, 13, 13, 0.16), 0 2px 6px rgba(68, 47, 42, 0.06);
+    }
+    [data-mode="dark"] .polaroid-face {
+      background-color: #fff7ec;
+      color: #442f2a;
+      box-shadow: 0 16px 34px -10px rgba(0, 0, 0, 0.65);
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 16px;
+      background-image: radial-gradient(rgba(68, 47, 42, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Translucent Pastel Washi Tape */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2.5deg);
+      width: 64px;
+      height: 20px;
+      background-color: var(--accent);
+      opacity: 0.72;
+      border-radius: 2px;
+      z-index: 10;
+      pointer-events: none;
+      box-shadow: 0 1px 2px rgba(68, 47, 42, 0.1);
+      transition: background-color 0.25s ease;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .film-grain {
+      position: relative;
+      overflow: hidden;
+    }
+    .film-grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(44, 42, 41, 0.22) 0.6px, transparent 0.6px);
+      background-size: 3px 3px;
+      mix-blend-mode: multiply;
+    }
+
+    /* ==========================================================================
+       VINTAGE 4-FRAME PHOTOBOOTH STRIP
+       ========================================================================== */
+    .photobooth-stage {
+      position: relative;
+      overflow: hidden;
+      padding: 18px 14px 12px 14px;
+    }
+    .photobooth-strip {
+      background-color: #fff7ec;
+      color: #442f2a;
+      padding: 10px 10px 14px 10px;
+      border-radius: 5px;
+      border: 1px solid rgba(68, 47, 42, 0.14);
+      box-shadow: 0 16px 36px -12px rgba(7, 13, 13, 0.2);
+      transform: rotate(-2.5deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      position: relative;
+    }
+    [data-mode="dark"] .photobooth-strip {
+      background-color: #fff7ec;
+      color: #442f2a;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.7);
+    }
+    [data-mode="dark"] .photobooth-strip {
+      background-color: #F3EFE8;
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+    }
+    .photobooth-strip:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    /* 4 Vintage Film Filters */
+    .pb-frames-wrap {
+      transition: filter 0.35s ease;
+    }
+    .filter-warm { filter: sepia(0.18) contrast(1.04) saturate(1.08); }
+    .filter-bw { filter: grayscale(1) contrast(1.16) brightness(0.98); }
+    .filter-sepia { filter: sepia(0.68) contrast(1.02) brightness(0.97); }
+    .filter-pastel { filter: saturate(0.85) brightness(1.06) hue-rotate(-10deg) contrast(0.96); }
+
+    /* Camera Flash & Slide-Down Develop Animation */
+    #pb-flash-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      border-radius: 6px;
+    }
+    .pb-flashing {
+      animation: pb-flash-anim 0.45s ease-out forwards;
+    }
+    @keyframes pb-flash-anim {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+    .pb-developing {
+      animation: pb-develop-anim 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pb-develop-anim {
+      0% { transform: translateY(-28px) rotate(-2.5deg); opacity: 0.25; }
+      100% { transform: translateY(0) rotate(-2.5deg); opacity: 1; }
+    }
 
     /* ==========================================================================
        SCROLL PROGRESS BAR & FLOATING NAVBAR
@@ -163,7 +329,7 @@
       bottom: 0.08em;
       height: 0.26em;
       background-color: var(--accent-soft);
-      border-bottom: 1.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent-border);
       border-radius: 4px;
       z-index: -1;
       transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -206,9 +372,13 @@
     .btn-primary {
       background-color: var(--accent-soft);
       color: var(--accent-ink);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--accent-border);
       border-radius: 999px;
       transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent);
+      color: #070d0d;
     }
     .btn-primary:hover {
       background-color: var(--accent);
@@ -256,15 +426,6 @@
     .theme-dot:hover { transform: scale(1.2); }
     .theme-dot.active {
       box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.5px var(--text-primary);
-    }
-
-    /* Pulsing Status Dot */
-    @keyframes soft-pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.45; }
-    }
-    .status-pulse {
-      animation: soft-pulse 2.2s ease-in-out infinite;
     }
 
     /* ==========================================================================
@@ -386,6 +547,7 @@
       <nav class="hidden md:flex items-center gap-6 text-xs font-medium" style="color: var(--text-secondary);">
         <a href="#projects" class="hover:opacity-100 transition-opacity" style="color: var(--text-primary);">Projects</a>
         <a href="#experience" class="hover:opacity-100 transition-opacity">Experience</a>
+        <a href="#snapshots" class="hover:opacity-100 transition-opacity">Snapshots</a>
         <a href="#currently" class="hover:opacity-100 transition-opacity">Currently</a>
       </nav>
 
@@ -398,7 +560,7 @@
           role="group"
           aria-label="Pastel accent color switcher"
         >
-          <button type="button" class="theme-dot active" style="background-color: #E39BB8;" data-set-accent="blush" title="Blush Pink" aria-label="Blush Pink"></button>
+          <button type="button" class="theme-dot active" style="background-color: #f5cbd7;" data-set-accent="blush" title="Blush (#f5cbd7)" aria-label="Blush"></button>
           <button type="button" class="theme-dot" style="background-color: #84A588;" data-set-accent="sage" title="Sage Green" aria-label="Sage Green"></button>
           <button type="button" class="theme-dot" style="background-color: #8E9BE6;" data-set-accent="periwinkle" title="Periwinkle" aria-label="Periwinkle"></button>
           <button type="button" class="theme-dot" style="background-color: #D9B459;" data-set-accent="butter" title="Butter Yellow" aria-label="Butter Yellow"></button>
@@ -440,87 +602,164 @@
   </div>
 
   <!-- Main Single-Column Editorial Container -->
-  <main class="max-w-[920px] mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-20 space-y-24 sm:space-y-28">
+  <main class="max-w-[920px] mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-20 space-y-24 sm:space-y-28">
 
     <!-- ======================================================================
-         2. HERO SECTION WITH MICRO-INTERACTIONS
+         2. MINIMALIST TITLE SCREEN (JUST NAME + CURATED POLAROID PHOTOS)
          ====================================================================== -->
-    <section aria-labelledby="hero-heading" class="reveal">
-      <!-- Live Status Pill + Real-Time EST Clock -->
-      <div class="flex flex-wrap items-center gap-3 mb-7">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium pastel-pill">
-          <span class="relative flex h-2 w-2">
-            <span class="status-pulse absolute inline-flex h-full w-full rounded-full" style="background-color: var(--accent);"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: var(--accent);"></span>
-          </span>
-          <span>Open to Summer 2027 SWE Internships</span>
-        </div>
-
-        <div
-          class="font-mono-label text-[11px] px-3 py-1.5 rounded-full flex items-center gap-1.5"
-          style="background-color: var(--bg-card); border: 1px solid var(--border-hairline); color: var(--text-secondary);"
-        >
-          <span>Pittsburgh, PA</span>
-          <span>·</span>
-          <span id="live-clock">--:-- -- EST</span>
-        </div>
-      </div>
-
-      <!-- Editorial Serif Greeting -->
+    <section
+      aria-labelledby="hero-heading"
+      class="reveal visible min-h-[78vh] flex flex-col items-center justify-center text-center py-8 sm:py-12"
+    >
+      <!-- Large Editorial Serif Name with Pinyon Script Accent -->
       <h1
         id="hero-heading"
-        class="font-serif-editorial text-4xl sm:text-[62px] leading-[1.08] tracking-tight mb-6"
+        class="font-serif-editorial text-6xl sm:text-8xl md:text-[104px] leading-[0.95] tracking-tight mb-12 sm:mb-16"
       >
-        Hi, I’m Aileen — crafting
-        <span class="italic editorial-highlight">thoughtful software</span>,
-        consumer apps &amp; AI systems.
+        Aileen <span class="font-handwritten font-normal editorial-highlight text-[1.12em]">Kim</span>
       </h1>
 
-      <!-- Concise SWE/ECE Bio -->
-      <p class="text-base sm:text-[17px] leading-relaxed max-w-[650px] mb-9" style="color: var(--text-secondary);">
-        Electrical &amp; Computer Engineering student at Carnegie Mellon University. I love building fast, tactile interfaces backed by rigorous systems engineering and applied machine learning.
-      </p>
+      <!-- Curated Trio of Interactive 3D-Flip Polaroid Photos -->
+      <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-6 sm:gap-8 mb-14">
 
-      <!-- Magnetic Action Row -->
-      <div class="flex flex-wrap items-center gap-3">
-        <!-- One-Click Copy Email Button -->
-        <button
-          type="button"
-          id="copy-email-btn"
-          class="magnetic-btn btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium"
+        <!-- Title Photo 1 -->
+        <div
+          class="polaroid-card w-[168px] sm:w-[196px] h-[210px] sm:h-[242px]"
+          style="transform: rotate(-4.5deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: xcode + matcha"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          <span>Copy Email</span>
-        </button>
+          <div class="washi-tape"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/hero-1.jpg" alt="Photo 1" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bg-matcha" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#fff7ec"/>
+                      <stop offset="100%" stop-color="#eedfd0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="180" fill="url(#bg-matcha)"/>
+                  <rect x="-10" y="96" width="108" height="72" rx="8" fill="#DED8CE" stroke="#C5BEB4" stroke-width="1.5"/>
+                  <rect x="6" y="110" width="76" height="44" rx="4" fill="#442f2a" opacity="0.92"/>
+                  <rect x="14" y="120" width="38" height="4" rx="2" fill="#f5cbd7"/>
+                  <rect x="14" y="130" width="54" height="3.5" rx="1.75" fill="#fff7ec" opacity="0.7"/>
+                  <rect x="14" y="139" width="28" height="3.5" rx="1.75" fill="#84A588"/>
+                  <circle cx="128" cy="74" r="34" fill="#FFFFFF" opacity="0.72"/>
+                  <circle cx="128" cy="74" r="27" fill="#9BB68F"/>
+                  <circle cx="124" cy="70" r="14" fill="#B8CEA9" opacity="0.7"/>
+                  <rect x="134" y="42" width="4" height="34" rx="2" transform="rotate(18 134 42)" fill="#fff7ec"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">xcode + matcha</p>
+            </div>
+            <div class="polaroid-face polaroid-back text-left">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">click to flip back</span>
+              <p class="font-handwritten text-[24px] leading-snug" style="color: #442f2a;">
+                “late afternoon SwiftUI builds fueled by iced oat matcha.”
+              </p>
+              <span class="font-mono-label text-[10px] opacity-60">PGH · OCT 2026</span>
+            </div>
+          </div>
+        </div>
 
-        <a
-          href="https://github.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="magnetic-btn btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium"
+        <!-- Title Photo 2 (Center, Slightly Elevated) -->
+        <div
+          class="polaroid-card w-[176px] sm:w-[206px] h-[220px] sm:h-[254px] sm:-translate-y-4"
+          style="transform: rotate(1.8deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: pittsburgh autumn"
         >
-          GitHub <span class="text-xs opacity-60">↗</span>
-        </a>
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(2.5deg);"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/hero-2.jpg" alt="Photo 2" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bg-autumn" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f5cbd7"/>
+                      <stop offset="55%" stop-color="#E8B89A"/>
+                      <stop offset="100%" stop-color="#C98A6B"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="180" fill="url(#bg-autumn)"/>
+                  <circle cx="132" cy="46" r="20" fill="#fff7ec" opacity="0.88"/>
+                  <path d="M0 140 Q90 120 180 142 L180 180 L0 180 Z" fill="#442f2a" opacity="0.58"/>
+                  <path d="M22 180 L22 108 L46 92 L70 108 L70 180 Z" fill="#442f2a" opacity="0.72"/>
+                  <circle cx="136" cy="112" r="26" fill="#C46D52" opacity="0.85"/>
+                  <circle cx="114" cy="126" r="18" fill="#D99B52" opacity="0.85"/>
+                  <circle cx="152" cy="128" r="16" fill="#A85542" opacity="0.85"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">pittsburgh autumn</p>
+            </div>
+            <div class="polaroid-face polaroid-back text-left">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">click to flip back</span>
+              <p class="font-handwritten text-[24px] leading-snug" style="color: #442f2a;">
+                “golden hour walks across the CMU cut between ECE labs.”
+              </p>
+              <span class="font-mono-label text-[10px] opacity-60">CMU · NOV 2026</span>
+            </div>
+          </div>
+        </div>
 
-        <a
-          href="https://linkedin.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="magnetic-btn btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium"
+        <!-- Title Photo 3 -->
+        <div
+          class="polaroid-card w-[168px] sm:w-[196px] h-[210px] sm:h-[242px]"
+          style="transform: rotate(4.2deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: las vegas sunsets"
         >
-          LinkedIn <span class="text-xs opacity-60">↗</span>
-        </a>
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(-3deg);"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/hero-3.jpg" alt="Photo 3" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bg-hero-vegas" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f5cbd7"/>
+                      <stop offset="55%" stop-color="#F2B8A2"/>
+                      <stop offset="100%" stop-color="#fff7ec"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="180" fill="url(#bg-hero-vegas)"/>
+                  <circle cx="90" cy="108" r="26" fill="#fff7ec" opacity="0.9"/>
+                  <path d="M36 180 Q44 134 54 96" stroke="#442f2a" stroke-width="5" fill="none"/>
+                  <path d="M54 96 Q34 86 20 98 M54 96 Q44 74 30 72 M54 96 Q70 76 86 84 M54 96 Q74 96 84 112" stroke="#442f2a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                  <path d="M0 156 L180 148 L180 180 L0 180 Z" fill="#070d0d" opacity="0.72"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">las vegas sunsets</p>
+            </div>
+            <div class="polaroid-face polaroid-back text-left">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">click to flip back</span>
+              <p class="font-handwritten text-[24px] leading-snug" style="color: #442f2a;">
+                “cotton-candy desert skies back home in Las Vegas.”
+              </p>
+              <span class="font-mono-label text-[10px] opacity-60">LAS · AUG 2026</span>
+            </div>
+          </div>
+        </div>
 
-        <button
-          type="button"
-          onclick="showToast('Tip: Point this button to your hosted resume.pdf!')"
-          class="magnetic-btn btn-secondary inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium"
-        >
-          Resume PDF <span class="text-xs opacity-60">↗</span>
-        </button>
       </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a
+        href="#projects"
+        class="inline-flex flex-col items-center gap-1.5 font-mono-label text-[11px] opacity-60 hover:opacity-100 transition-opacity"
+        style="color: var(--text-secondary);"
+        aria-label="Scroll to projects"
+      >
+        <span>scroll</span>
+        <span class="text-sm">↓</span>
+      </a>
     </section>
 
     <!-- ======================================================================
@@ -816,12 +1055,328 @@
     </section>
 
     <!-- ======================================================================
+         4.5. SNAPSHOTS / OFF THE CLOCK (4-POLAROID STRIP + VINTAGE PHOTOBOOTH)
+         ====================================================================== -->
+    <section id="snapshots" aria-labelledby="snapshots-heading" class="reveal space-y-14">
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="font-mono-label text-[11px] uppercase tracking-widest block mb-1.5" style="color: var(--text-secondary);">
+            03 / Off the Clock
+          </span>
+          <h2 id="snapshots-heading" class="font-serif-editorial text-3xl sm:text-4xl">
+            Film <span class="italic">Snapshots</span> &amp; Photobooth
+          </h2>
+        </div>
+        <p class="font-mono-label text-[11px]" style="color: var(--text-secondary);">
+          Click any Polaroid to flip ✦
+        </p>
+      </div>
+
+      <!-- 4-Polaroid Editorial Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-6 pt-2">
+
+        <!-- Polaroid 1: pittsburgh autumn -->
+        <div
+          class="polaroid-card h-[225px] sm:h-[245px]"
+          style="transform: rotate(-2.2deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: pittsburgh autumn"
+        >
+          <div class="washi-tape"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/photo1.jpg" alt="Pittsburgh autumn" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="180" height="180" fill="#EFE2D3"/>
+                  <circle cx="90" cy="64" r="32" fill="#E39BB8" opacity="0.35"/>
+                  <path d="M0 132 Q60 110 120 132 T180 126 L180 180 L0 180 Z" fill="#C98A6B" opacity="0.7"/>
+                  <circle cx="52" cy="116" r="20" fill="#B85D43" opacity="0.8"/>
+                  <circle cx="132" cy="118" r="24" fill="#D9A05B" opacity="0.8"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">pittsburgh autumn</p>
+            </div>
+            <div class="polaroid-face polaroid-back">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">note</span>
+              <p class="font-handwritten text-[22px] leading-snug" style="color: #442f2a;">
+                “crisp morning walks to Gates Hall with warm cinnamon coffee.”
+              </p>
+              <span class="font-mono-label text-[9px] opacity-60">PGH · 10.24.26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 2: xcode + matcha -->
+        <div
+          class="polaroid-card h-[225px] sm:h-[245px]"
+          style="transform: rotate(1.8deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: xcode + matcha"
+        >
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(2.5deg);"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/photo2.jpg" alt="Xcode and matcha" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="180" height="180" fill="#F2EDE4"/>
+                  <rect x="24" y="34" width="132" height="84" rx="8" fill="#442f2a" opacity="0.92"/>
+                  <rect x="36" y="48" width="52" height="5" rx="2.5" fill="#f5cbd7"/>
+                  <rect x="36" y="60" width="84" height="4" rx="2" fill="#fff7ec" opacity="0.7"/>
+                  <rect x="36" y="70" width="64" height="4" rx="2" fill="#84A588"/>
+                  <circle cx="132" cy="134" r="24" fill="#9BB68F"/>
+                  <circle cx="132" cy="134" r="16" fill="#C4D8B8" opacity="0.65"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">xcode + matcha</p>
+            </div>
+            <div class="polaroid-face polaroid-back">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">note</span>
+              <p class="font-handwritten text-[22px] leading-snug" style="color: #442f2a;">
+                “shipping UVBuddy widgets &amp; testing CoreLocation edge cases.”
+              </p>
+              <span class="font-mono-label text-[9px] opacity-60">CMU · 09.18.26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 3: las vegas sunsets -->
+        <div
+          class="polaroid-card h-[225px] sm:h-[245px]"
+          style="transform: rotate(-1.6deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: las vegas sunsets"
+        >
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(-3deg);"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/photo3.jpg" alt="Las Vegas sunsets" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bg-vegas" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f5cbd7"/>
+                      <stop offset="50%" stop-color="#F2B8A2"/>
+                      <stop offset="100%" stop-color="#fff7ec"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="180" fill="url(#bg-vegas)"/>
+                  <circle cx="90" cy="108" r="26" fill="#fff7ec" opacity="0.88"/>
+                  <path d="M36 180 Q44 134 54 96" stroke="#442f2a" stroke-width="5" fill="none"/>
+                  <path d="M54 96 Q34 86 20 98 M54 96 Q44 74 30 72 M54 96 Q70 76 86 84 M54 96 Q74 96 84 112" stroke="#442f2a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                  <path d="M0 156 L180 148 L180 180 L0 180 Z" fill="#070d0d" opacity="0.72"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">las vegas sunsets</p>
+            </div>
+            <div class="polaroid-face polaroid-back">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">note</span>
+              <p class="font-handwritten text-[22px] leading-snug" style="color: #442f2a;">
+                “cotton-candy desert skies after summer research at UNLV.”
+              </p>
+              <span class="font-mono-label text-[9px] opacity-60">LAS · 07.12.26</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Polaroid 4: ces '26 booth -->
+        <div
+          class="polaroid-card h-[225px] sm:h-[245px]"
+          style="transform: rotate(2.4deg);"
+          tabindex="0"
+          role="button"
+          aria-label="Flip Polaroid: ces '26 booth"
+        >
+          <div class="washi-tape"></div>
+          <div class="polaroid-inner">
+            <div class="polaroid-face">
+              <!-- Replace with <img src="images/photo4.jpg" alt="CES 2026 booth" class="w-full h-full object-cover"> -->
+              <div class="film-grain w-full h-full rounded-[2px] overflow-hidden">
+                <svg viewBox="0 0 180 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="bg-skyline" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#070d0d"/>
+                      <stop offset="65%" stop-color="#442f2a"/>
+                      <stop offset="100%" stop-color="#f5cbd7"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="180" height="180" fill="url(#bg-skyline)"/>
+                  <rect x="18" y="92" width="26" height="88" fill="#070d0d"/>
+                  <rect x="50" y="64" width="32" height="116" fill="#231917"/>
+                  <rect x="90" y="82" width="28" height="98" fill="#070d0d"/>
+                  <rect x="124" y="54" width="34" height="126" fill="#231917"/>
+                  <circle cx="66" cy="84" r="2" fill="#fff7ec"/>
+                  <circle cx="72" cy="96" r="2" fill="#f5cbd7"/>
+                  <circle cx="138" cy="76" r="2.2" fill="#fff7ec"/>
+                  <circle cx="146" cy="92" r="2" fill="#f5cbd7"/>
+                  <circle cx="30" cy="112" r="2" fill="#fff7ec"/>
+                </svg>
+              </div>
+              <p class="font-handwritten text-[22px] text-center mt-1 leading-none" style="color: #442f2a;">ces ’26 booth</p>
+            </div>
+            <div class="polaroid-face polaroid-back">
+              <span class="font-mono-label text-[9px] uppercase tracking-widest opacity-55">note</span>
+              <p class="font-handwritten text-[22px] leading-snug" style="color: #442f2a;">
+                “interpreting hardware demos in Korean &amp; English all week!”
+              </p>
+              <span class="font-mono-label text-[9px] opacity-60">CES · 01.09.26</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Editorial About Bio + Interactive Vintage 4-Frame Photobooth Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-[1.25fr_0.75fr] gap-8 items-center pt-4">
+        <!-- Left: Warm Minimalist Bio Card -->
+        <div class="surface-card p-7 sm:p-8 space-y-5">
+          <span class="font-mono-label text-[11px] uppercase tracking-widest pastel-pill px-3 py-1 inline-block">
+            Beyond the Terminal
+          </span>
+          <h3 class="font-serif-editorial text-3xl leading-tight">
+            Engineering with <span class="italic">warmth</span>, clarity &amp; craft.
+          </h3>
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+            When I’m not writing SystemVerilog testbenches, benchmarking on-device NLP models, or polishing SwiftUI views, you can usually find me hunting for the best iced matcha in Pittsburgh, collecting vintage photobooth strips with friends, or interpreting at tech expos back home in Las Vegas.
+          </p>
+          <p class="text-sm sm:text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+            I believe great software should feel as intentional and memorable as a well-curated magazine—fast under the hood, effortless on the surface.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2 font-mono-label text-[11px]" style="color: var(--text-secondary);">
+            <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-subtle);">📍 Pittsburgh &amp; Las Vegas</span>
+            <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-subtle);">🍵 Matcha Enthusiast</span>
+            <span class="px-3 py-1 rounded-full" style="background-color: var(--bg-subtle);">🎞️ 35mm Film &amp; Photobooths</span>
+          </div>
+
+          <!-- Recruiter Quick Links -->
+          <div class="pt-4 flex flex-wrap items-center gap-2.5" style="border-top: 1px solid var(--border-hairline);">
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="magnetic-btn btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium"
+            >
+              <span>Copy Email</span>
+            </button>
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="magnetic-btn btn-secondary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-medium"
+            >
+              GitHub <span class="opacity-60">↗</span>
+            </a>
+            <a
+              href="https://linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="magnetic-btn btn-secondary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-medium"
+            >
+              LinkedIn <span class="opacity-60">↗</span>
+            </a>
+            <button
+              type="button"
+              onclick="showToast('Tip: Point this button to your hosted resume.pdf!')"
+              class="magnetic-btn btn-secondary inline-flex items-center gap-1 px-3.5 py-2 text-xs font-medium"
+            >
+              Resume PDF <span class="opacity-60">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Vintage 4-Frame Photobooth Strip -->
+        <div class="flex flex-col items-center">
+          <div class="photobooth-stage">
+            <div id="pb-flash-overlay" aria-hidden="true"></div>
+
+            <!-- The Vertical 4-Frame Strip -->
+            <div id="photobooth-strip" class="photobooth-strip w-[166px] sm:w-[178px]">
+              <div class="washi-tape" style="width: 52px; height: 16px; top: -8px;"></div>
+
+              <!-- 4 Stacked Rounded Film Frames -->
+              <div id="pb-frames-wrap" class="pb-frames-wrap filter-warm space-y-2">
+                <!-- Frame 1 -->
+                <div class="film-grain rounded-[3px] overflow-hidden h-[82px] bg-[#EAE3D9]">
+                  <!-- Replace with <img src="images/pb-1.jpg" alt="Photobooth frame 1" class="w-full h-full object-cover"> -->
+                  <svg viewBox="0 0 160 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="160" height="90" fill="#EBDCD5"/>
+                    <circle cx="80" cy="40" r="18" fill="#D4A69A"/>
+                    <path d="M44 90 Q80 58 116 90 Z" fill="#6B5B57"/>
+                    <text x="142" y="18" fill="#8E4161" font-size="11">✦</text>
+                  </svg>
+                </div>
+                <!-- Frame 2 -->
+                <div class="film-grain rounded-[3px] overflow-hidden h-[82px] bg-[#E3E7DF]">
+                  <!-- Replace with <img src="images/pb-2.jpg" alt="Photobooth frame 2" class="w-full h-full object-cover"> -->
+                  <svg viewBox="0 0 160 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="160" height="90" fill="#DDE6DC"/>
+                    <circle cx="84" cy="42" r="17" fill="#C99E92"/>
+                    <path d="M48 90 Q84 58 120 90 Z" fill="#5C6B5E"/>
+                    <circle cx="38" cy="26" r="7" fill="#FFFFFF" opacity="0.6"/>
+                  </svg>
+                </div>
+                <!-- Frame 3 -->
+                <div class="film-grain rounded-[3px] overflow-hidden h-[82px] bg-[#E2E4F0]">
+                  <!-- Replace with <img src="images/pb-3.jpg" alt="Photobooth frame 3" class="w-full h-full object-cover"> -->
+                  <svg viewBox="0 0 160 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="160" height="90" fill="#E0E3F2"/>
+                    <circle cx="76" cy="40" r="18" fill="#D4A69A"/>
+                    <path d="M40 90 Q76 56 112 90 Z" fill="#4E536E"/>
+                    <text x="18" y="24" fill="#47539E" font-size="10">✧</text>
+                  </svg>
+                </div>
+                <!-- Frame 4 -->
+                <div class="film-grain rounded-[3px] overflow-hidden h-[82px] bg-[#F2E9D5]">
+                  <!-- Replace with <img src="images/pb-4.jpg" alt="Photobooth frame 4" class="w-full h-full object-cover"> -->
+                  <svg viewBox="0 0 160 90" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="160" height="90" fill="#F2E6CE"/>
+                    <circle cx="80" cy="42" r="17" fill="#D4A69A"/>
+                    <path d="M44 90 Q80 60 116 90 Z" fill="#6E5D46"/>
+                    <text x="136" y="76" fill="#7F6018" font-size="10">✦</text>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Vintage Stamp Footer -->
+              <div class="mt-2.5 pt-1 text-center">
+                <p class="font-handwritten text-[20px] leading-none" style="color: #442f2a;">PGH ✦ LAS · 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Photobooth Controls Underneath -->
+          <div class="flex items-center gap-2 mt-2">
+            <button
+              type="button"
+              id="pb-filter-btn"
+              class="btn-secondary text-[11px] font-medium px-3.5 py-1.5 inline-flex items-center gap-1.5"
+            >
+              <span>Filter:</span>
+              <span id="pb-filter-label" style="color: var(--accent-ink);">Warm Film</span>
+            </button>
+            <button
+              type="button"
+              id="pb-flash-btn"
+              class="btn-primary text-[11px] font-medium px-3.5 py-1.5 inline-flex items-center gap-1"
+            >
+              <span>Snap Flash 📸</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
          5. CUTE MINIMALIST 'CURRENTLY' BENTO FOOTER STRIP + SPARKLE BUTTON
          ====================================================================== -->
     <section id="currently" aria-labelledby="currently-heading" class="reveal pt-4">
       <div class="mb-6">
         <span class="font-mono-label text-[11px] uppercase tracking-widest block mb-1" style="color: var(--text-secondary);">
-          03 / Little Things
+          04 / Little Things
         </span>
         <h2 id="currently-heading" class="font-serif-editorial text-3xl">
           Currently <span class="italic">in rotation</span>
@@ -896,7 +1451,7 @@
 
       <!-- Minimal Attribution Footer -->
       <footer class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-top: 1px solid var(--border-hairline); color: var(--text-secondary);">
-        <span>Designed &amp; built by Aileen Kim <span style="color: var(--accent);">✦</span> Press <kbd class="font-mono-label px-1.5 py-0.5 rounded" style="background-color: var(--bg-subtle);">⌘K</kbd> anytime</span>
+        <span>Designed &amp; built by Aileen Kim <span style="color: var(--accent);">✦</span> <span id="live-clock" class="font-mono-label text-[11px]">--:-- -- EST</span></span>
         <button type="button" onclick="copyEmailToClipboard()" class="underline underline-offset-4 hover:opacity-80 transition-opacity">
           aileenkim@example.com
         </button>
@@ -1089,6 +1644,7 @@
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
+      if (!toast) return;
       toast.textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
       clearTimeout(toastTimer);
@@ -1113,7 +1669,8 @@
       }
       document.body.removeChild(tempInput);
     }
-    document.getElementById('copy-email-btn').addEventListener('click', copyEmailToClipboard);
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) copyEmailBtn.addEventListener('click', copyEmailToClipboard);
 
     /* ------------------------------------------------------------------------
        3. PASTEL ACCENT SWITCHER & ESPRESSO DARK MODE (with localStorage)
@@ -1154,6 +1711,8 @@
        4. LIVE EST CLOCK & SCROLL PROGRESS BAR
        ------------------------------------------------------------------------ */
     function updateClock() {
+      const clockEl = document.getElementById('live-clock');
+      if (!clockEl) return;
       const now = new Date();
       const formatted = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York',
@@ -1161,78 +1720,78 @@
         minute: '2-digit',
         hour12: true
       }).format(now);
-      document.getElementById('live-clock').textContent = `${formatted} EST`;
+      clockEl.textContent = `${formatted} EST`;
     }
     updateClock();
     setInterval(updateClock, 15000);
 
+    const progressBar = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = `${pct}%`;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
     }, { passive: true });
 
     /* ------------------------------------------------------------------------
-       5. MAGNETIC HOVER BUTTONS & 3D TILT PROJECT CARDS
+       5. SCROLL REVEAL (IntersectionObserver with instant fallback)
        ------------------------------------------------------------------------ */
-    if (window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.magnetic-btn').forEach(btn => {
-        btn.addEventListener('mousemove', (e) => {
-          const rect = btn.getBoundingClientRect();
-          const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
-          const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
-          btn.style.transform = `translate(${x}px, ${y}px)`;
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
         });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transform = 'translate(0px, 0px)';
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PROJECT CATEGORY FILTER & 3D HOVER TILT
+       ------------------------------------------------------------------------ */
+    const filterButtons = document.querySelectorAll('[data-filter]');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+        projectCards.forEach(card => {
+          const matches = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.classList.toggle('hidden', !matches);
         });
       });
+    });
 
-      document.querySelectorAll('.project-card').forEach(card => {
+    // Subtle 3D tilt on desktop hover
+    if (window.matchMedia('(hover: hover)').matches) {
+      projectCards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
-          const px = (e.clientX - rect.left) / rect.width - 0.5;
-          const py = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-3px)`;
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-3px)`;
         });
         card.addEventListener('mouseleave', () => {
-          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          card.style.transform = '';
         });
       });
     }
 
     /* ------------------------------------------------------------------------
-       6. CATEGORY FILTERING & SLIDE-OVER CASE STUDY DRAWER
+       7. SLIDE-OVER CASE STUDY DRAWER
        ------------------------------------------------------------------------ */
-    document.querySelectorAll('[data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        document.querySelectorAll('.project-card').forEach(card => {
-          const match = filter === 'all' || card.getAttribute('data-category') === filter;
-          if (match) {
-            card.style.display = 'flex';
-            requestAnimationFrame(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'scale(1)';
-            });
-          } else {
-            card.style.opacity = '0';
-            card.style.transform = 'scale(0.96)';
-            setTimeout(() => { card.style.display = 'none'; }, 200);
-          }
-        });
-      });
-    });
-
     const drawerWrapper = document.getElementById('drawer-wrapper');
     const drawerBackdrop = document.getElementById('drawer-backdrop');
     const drawerPanel = document.getElementById('drawer-panel');
+    const drawerClose = document.getElementById('drawer-close');
 
-    function openCaseStudy(projectId) {
+    function openDrawer(projectId) {
       const data = PROJECTS[projectId];
       if (!data) return;
 
@@ -1242,30 +1801,35 @@
       document.getElementById('drawer-challenge').textContent = data.challenge;
       document.getElementById('drawer-architecture').textContent = data.architecture;
 
-      const stackEl = document.getElementById('drawer-stack');
-      stackEl.innerHTML = data.stack.map(t => `<span class="pastel-pill text-[11px] font-medium px-2.5 py-1">${t}</span>`).join('');
+      const stackWrap = document.getElementById('drawer-stack');
+      stackWrap.innerHTML = data.stack
+        .map(tag => `<span class="pastel-pill text-[11px] font-medium px-2.5 py-1">${tag}</span>`)
+        .join('');
 
-      const outcomesEl = document.getElementById('drawer-outcomes');
-      outcomesEl.innerHTML = data.outcomes.map(o => `<li class="flex items-start gap-2"><span style="color: var(--accent);">✦</span><span>${o}</span></li>`).join('');
+      const outcomesWrap = document.getElementById('drawer-outcomes');
+      outcomesWrap.innerHTML = data.outcomes
+        .map(item => `<li class="flex items-start gap-2"><span style="color: var(--accent);">✦</span><span>${item}</span></li>`)
+        .join('');
 
       document.getElementById('drawer-github').href = data.github;
-      const demoBtn = document.getElementById('drawer-demo');
-      demoBtn.textContent = `${data.demoText} ↗`;
-      demoBtn.onclick = (e) => {
+      const demoLink = document.getElementById('drawer-demo');
+      demoLink.textContent = `${data.demoText} ↗`;
+      demoLink.onclick = (e) => {
         e.preventDefault();
-        showToast(`Add your ${data.demoText} URL for ${data.title}!`);
+        showToast(`Link your ${data.title} ${data.demoText.toLowerCase()} URL here!`);
       };
 
       drawerWrapper.classList.remove('hidden');
       drawerWrapper.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+
       requestAnimationFrame(() => {
         drawerBackdrop.classList.remove('opacity-0');
         drawerPanel.classList.remove('translate-x-full');
       });
     }
 
-    function closeCaseStudy() {
+    function closeDrawer() {
       drawerBackdrop.classList.add('opacity-0');
       drawerPanel.classList.add('translate-x-full');
       document.body.style.overflow = '';
@@ -1275,43 +1839,53 @@
       }, 300);
     }
 
-    document.querySelectorAll('.project-card').forEach(card => {
-      card.addEventListener('click', () => openCaseStudy(card.getAttribute('data-project-id')));
+    projectCards.forEach(card => {
+      const id = card.getAttribute('data-project-id');
+      card.addEventListener('click', () => openDrawer(id));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openCaseStudy(card.getAttribute('data-project-id'));
+          openDrawer(id);
         }
       });
     });
-    document.getElementById('drawer-close').addEventListener('click', closeCaseStudy);
-    drawerBackdrop.addEventListener('click', closeCaseStudy);
+
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
 
     /* ------------------------------------------------------------------------
-       7. TABBED EXPERIENCE & TOOLKIT
+       8. EXPERIENCE / RESEARCH / TOOLKIT PILL TABS
        ------------------------------------------------------------------------ */
-    document.querySelectorAll('.exp-tab').forEach(tab => {
+    const expTabs = document.querySelectorAll('.exp-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    expTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const target = tab.getAttribute('data-tab');
-        document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        document.querySelectorAll('.tab-panel').forEach(panel => {
+        expTabs.forEach(t => t.classList.toggle('active', t === tab));
+        tabPanels.forEach(panel => {
           panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
         });
       });
     });
 
     /* ------------------------------------------------------------------------
-       8. SOUNDWAVE VISUALIZER & SPARKLE COUNTER
+       9. SOUNDWAVE VISUALIZER & SPARKLE COUNTER
        ------------------------------------------------------------------------ */
+    const musicToggle = document.getElementById('music-toggle');
+    const soundwave = document.getElementById('soundwave');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
     let isPlaying = false;
-    document.getElementById('music-toggle').addEventListener('click', () => {
+
+    musicToggle.addEventListener('click', () => {
       isPlaying = !isPlaying;
-      document.getElementById('soundwave').classList.toggle('soundwave-playing', isPlaying);
-      document.getElementById('icon-play').classList.toggle('hidden', isPlaying);
-      document.getElementById('icon-pause').classList.toggle('hidden', !isPlaying);
+      soundwave.classList.toggle('soundwave-playing', isPlaying);
+      iconPlay.classList.toggle('hidden', isPlaying);
+      iconPause.classList.toggle('hidden', !isPlaying);
     });
 
+    const sparkleBtn = document.getElementById('sparkle-btn');
     const sparkleCountEl = document.getElementById('sparkle-count');
     let sparkleCount = 24;
     try {
@@ -1320,76 +1894,89 @@
     } catch (e) {}
     sparkleCountEl.textContent = sparkleCount;
 
-    document.getElementById('sparkle-btn').addEventListener('click', (e) => {
+    sparkleBtn.addEventListener('click', (e) => {
       sparkleCount += 1;
       sparkleCountEl.textContent = sparkleCount;
-      try { localStorage.setItem('aileen-sparkles', sparkleCount); } catch (err) {}
+      try { localStorage.setItem('aileen-sparkles', String(sparkleCount)); } catch (err) {}
 
-      const rect = e.currentTarget.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const rect = sparkleBtn.getBoundingClientRect();
+      const originX = e.clientX || rect.left + rect.width / 2;
+      const originY = e.clientY || rect.top + rect.height / 2;
+      const symbols = ['✦', '✧', '⋆', '✿'];
 
       for (let i = 0; i < 8; i++) {
         const p = document.createElement('span');
         p.className = 'sparkle-particle';
-        p.textContent = i % 2 === 0 ? '✦' : '✧';
-        p.style.left = `${cx}px`;
-        p.style.top = `${cy}px`;
-        const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.4 - 0.2);
-        const dist = 42 + Math.random() * 44;
+        p.textContent = symbols[i % symbols.length];
+        p.style.left = `${originX}px`;
+        p.style.top = `${originY}px`;
+        const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.5;
+        const dist = 36 + Math.random() * 44;
         p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
         p.style.setProperty('--dy', `${Math.sin(angle) * dist - 18}px`);
-        p.style.setProperty('--rot', `${Math.round(Math.random() * 140 - 70)}deg`);
+        p.style.setProperty('--rot', `${(Math.random() - 0.5) * 120}deg`);
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 900);
+        setTimeout(() => p.remove(), 860);
       }
     });
 
     /* ------------------------------------------------------------------------
-       9. EDITORIAL COMMAND PALETTE (Cmd+K / Ctrl+K)
+       10. EDITORIAL COMMAND PALETTE (Cmd+K / Ctrl+K)
        ------------------------------------------------------------------------ */
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdBackdrop = document.getElementById('cmd-backdrop');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdList = document.getElementById('cmd-list');
+    const cmdTrigger = document.getElementById('cmd-trigger');
+
     const COMMANDS = [
       { label: 'Jump to Featured Projects', hint: 'Section', action: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
       { label: 'Jump to Experience & Toolkit', hint: 'Section', action: () => document.getElementById('experience').scrollIntoView({ behavior: 'smooth' }) },
-      { label: 'Open Case Study: UVBuddy', hint: 'Project', action: () => openCaseStudy('uvbuddy') },
-      { label: 'Open Case Study: Multi-Agent Phishing Detection', hint: 'Project', action: () => openCaseStudy('phishing') },
-      { label: 'Open Case Study: On-Device NER', hint: 'Project', action: () => openCaseStudy('ner') },
-      { label: 'Open Case Study: Digital Systems', hint: 'Project', action: () => openCaseStudy('systems') },
-      { label: 'Copy Email Address', hint: 'Action', action: () => copyEmailToClipboard() },
+      { label: 'Jump to Film Snapshots & Photobooth', hint: 'Section', action: () => document.getElementById('snapshots').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Jump to Currently in Rotation', hint: 'Section', action: () => document.getElementById('currently').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Open Case Study: UVBuddy', hint: 'iOS', action: () => openDrawer('uvbuddy') },
+      { label: 'Open Case Study: Multi-Agent RAG Phishing', hint: 'AI', action: () => openDrawer('phishing') },
+      { label: 'Open Case Study: On-Device NER', hint: 'AI', action: () => openDrawer('ner') },
+      { label: 'Copy Email Address', hint: 'Clipboard', action: () => copyEmailToClipboard() },
       { label: 'Toggle Warm Espresso Dark Mode', hint: 'Theme', action: () => setMode(document.body.getAttribute('data-mode') === 'dark' ? 'light' : 'dark') },
-      { label: 'Theme: Blush Pink', hint: 'Pastel', action: () => setAccent('blush') },
-      { label: 'Theme: Sage Green', hint: 'Pastel', action: () => setAccent('sage') },
-      { label: 'Theme: Periwinkle', hint: 'Pastel', action: () => setAccent('periwinkle') },
-      { label: 'Theme: Butter Yellow', hint: 'Pastel', action: () => setAccent('butter') }
+      { label: 'Switch Accent: Blush Pink', hint: 'Pastel', action: () => setAccent('blush') },
+      { label: 'Switch Accent: Sage Green', hint: 'Pastel', action: () => setAccent('sage') },
+      { label: 'Switch Accent: Periwinkle', hint: 'Pastel', action: () => setAccent('periwinkle') },
+      { label: 'Switch Accent: Butter Yellow', hint: 'Pastel', action: () => setAccent('butter') }
     ];
 
-    const cmdModal = document.getElementById('cmd-modal');
-    const cmdInput = document.getElementById('cmd-input');
-    const cmdList = document.getElementById('cmd-list');
     let filteredCmds = [...COMMANDS];
     let selectedIdx = 0;
 
     function renderCommands() {
-      if (filteredCmds.length === 0) {
-        cmdList.innerHTML = `<li class="px-3 py-4 text-center text-xs" style="color: var(--text-secondary);">No matching commands</li>`;
-        return;
-      }
-      cmdList.innerHTML = filteredCmds.map((c, idx) => `
-        <li
-          class="cmd-item flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer transition-colors ${idx === selectedIdx ? 'selected' : ''}"
-          data-cmd-idx="${idx}"
-        >
-          <span>${c.label}</span>
-          <span class="font-mono-label text-[10px] opacity-70">${c.hint}</span>
-        </li>
-      `).join('');
+      cmdList.innerHTML = filteredCmds.length
+        ? filteredCmds.map((cmd, idx) => `
+            <li>
+              <button
+                type="button"
+                class="cmd-item w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition-colors ${idx === selectedIdx ? 'selected' : ''}"
+                data-cmd-idx="${idx}"
+              >
+                <span>${cmd.label}</span>
+                <span class="font-mono-label text-[10px] opacity-65">${cmd.hint}</span>
+              </button>
+            </li>
+          `).join('')
+        : `<li class="px-3 py-4 text-center text-xs opacity-60">No matching commands found.</li>`;
 
-      cmdList.querySelectorAll('[data-cmd-idx]').forEach(el => {
-        el.addEventListener('click', () => {
-          const i = parseInt(el.getAttribute('data-cmd-idx'), 10);
-          executeCommand(i);
+      cmdList.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.getAttribute('data-cmd-idx'), 10);
+          runCommand(i);
         });
       });
+    }
+
+    function runCommand(idx) {
+      const cmd = filteredCmds[idx];
+      if (!cmd) return;
+      closeCmdPalette();
+      cmd.action();
     }
 
     function openCmdPalette() {
@@ -1409,18 +1996,14 @@
       cmdModal.setAttribute('aria-hidden', 'true');
     }
 
-    function executeCommand(idx) {
-      const cmd = filteredCmds[idx];
-      closeCmdPalette();
-      if (cmd) cmd.action();
-    }
-
-    document.getElementById('cmd-trigger').addEventListener('click', openCmdPalette);
-    document.getElementById('cmd-backdrop').addEventListener('click', closeCmdPalette);
+    cmdTrigger.addEventListener('click', openCmdPalette);
+    cmdBackdrop.addEventListener('click', closeCmdPalette);
 
     cmdInput.addEventListener('input', () => {
       const q = cmdInput.value.trim().toLowerCase();
-      filteredCmds = COMMANDS.filter(c => c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q));
+      filteredCmds = COMMANDS.filter(c =>
+        c.label.toLowerCase().includes(q) || c.hint.toLowerCase().includes(q)
+      );
       selectedIdx = 0;
       renderCommands();
     });
@@ -1435,7 +2018,7 @@
 
       if (e.key === 'Escape') {
         if (!cmdModal.classList.contains('hidden')) closeCmdPalette();
-        if (!drawerWrapper.classList.contains('hidden')) closeCaseStudy();
+        if (!drawerWrapper.classList.contains('hidden')) closeDrawer();
         return;
       }
 
@@ -1450,42 +2033,106 @@
           renderCommands();
         } else if (e.key === 'Enter') {
           e.preventDefault();
-          executeCommand(selectedIdx);
+          runCommand(selectedIdx);
         }
       }
     });
 
     /* ------------------------------------------------------------------------
-       10. CUSTOM PASTEL CURSOR RING & SCROLL REVEAL OBSERVER
+       11. CUSTOM PASTEL CURSOR RING & MAGNETIC BUTTONS (DESKTOP ONLY)
        ------------------------------------------------------------------------ */
-    if (window.matchMedia('(hover: hover)').matches) {
-      const ring = document.getElementById('cursor-ring');
-      document.addEventListener('mousemove', (e) => {
-        ring.style.opacity = '1';
-        ring.style.left = `${e.clientX}px`;
-        ring.style.top = `${e.clientY}px`;
-      });
-      document.addEventListener('mouseleave', () => { ring.style.opacity = '0'; });
+    const ring = document.getElementById('cursor-ring');
+    if (ring && window.matchMedia('(hover: hover)').matches) {
+      let mx = 0, my = 0, rx = 0, ry = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        ring.style.opacity = '0.8';
+      }, { passive: true });
 
-      const hoverTargets = 'a, button, .project-card, input';
+      document.addEventListener('mouseleave', () => {
+        ring.style.opacity = '0';
+      });
+
+      const interactiveSelector = 'a, button, .project-card, .polaroid-card';
       document.addEventListener('mouseover', (e) => {
-        if (e.target.closest(hoverTargets)) ring.classList.add('active-hover');
+        if (e.target.closest(interactiveSelector)) ring.classList.add('active-hover');
       });
       document.addEventListener('mouseout', (e) => {
-        if (e.target.closest(hoverTargets)) ring.classList.remove('active-hover');
+        if (e.target.closest(interactiveSelector)) ring.classList.remove('active-hover');
+      });
+
+      function animateRing() {
+        rx += (mx - rx) * 0.2;
+        ry += (my - ry) * 0.2;
+        ring.style.left = `${rx}px`;
+        ring.style.top = `${ry}px`;
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Subtle magnetic pull on CTA buttons
+      document.querySelectorAll('.magnetic-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - rect.left - rect.width / 2) * 0.16;
+          const dy = (e.clientY - rect.top - rect.height / 2) * 0.16;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
       });
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    /* ------------------------------------------------------------------------
+       12. POLAROID 3D FLIP & VINTAGE PHOTOBOOTH CONTROLS
+       ------------------------------------------------------------------------ */
+    document.querySelectorAll('.polaroid-card').forEach(card => {
+      const toggleFlip = () => card.classList.toggle('is-flipped');
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
         }
       });
-    }, { threshold: 0.1 });
+    });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const PB_FILTERS = [
+      { cls: 'filter-warm', label: 'Warm Film' },
+      { cls: 'filter-bw', label: 'Classic B&W' },
+      { cls: 'filter-sepia', label: 'Soft Sepia' },
+      { cls: 'filter-pastel', label: 'Pastel Dream' }
+    ];
+    let pbFilterIdx = 0;
+
+    const pbFramesWrap = document.getElementById('pb-frames-wrap');
+    const pbFilterBtn = document.getElementById('pb-filter-btn');
+    const pbFilterLabel = document.getElementById('pb-filter-label');
+    const pbFlashBtn = document.getElementById('pb-flash-btn');
+    const pbFlashOverlay = document.getElementById('pb-flash-overlay');
+    const pbStrip = document.getElementById('photobooth-strip');
+
+    if (pbFilterBtn && pbFramesWrap) {
+      pbFilterBtn.addEventListener('click', () => {
+        pbFramesWrap.classList.remove(PB_FILTERS[pbFilterIdx].cls);
+        pbFilterIdx = (pbFilterIdx + 1) % PB_FILTERS.length;
+        pbFramesWrap.classList.add(PB_FILTERS[pbFilterIdx].cls);
+        pbFilterLabel.textContent = PB_FILTERS[pbFilterIdx].label;
+      });
+    }
+
+    if (pbFlashBtn && pbFlashOverlay && pbStrip) {
+      pbFlashBtn.addEventListener('click', () => {
+        pbFlashOverlay.classList.remove('pb-flashing');
+        pbStrip.classList.remove('pb-developing');
+        void pbFlashOverlay.offsetWidth; // trigger reflow
+        pbFlashOverlay.classList.add('pb-flashing');
+        pbStrip.classList.add('pb-developing');
+        showToast('Fresh photobooth strip developing 📸');
+      });
+    }
   </script>
 </body>
 </html>
