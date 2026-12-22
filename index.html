@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aileen Kim — Portfolio</title>
 
-  <!-- Minimal Inline SVG Bow/Sparkle Favicon -->
+  <!-- Minimal Inline SVG Sparkle Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
@@ -25,7 +25,7 @@
 
   <style>
     /* ==========================================================================
-       DESIGN TOKENS — STRICT 4-COLOR PALETTE
+       STRICT 4-COLOR PALETTE
        Grey Brown (#442f2a) · Cream (#fff7ec) · Blush (#f5cbd7) · Noir (#070d0d)
        ========================================================================== */
     :root {
@@ -34,65 +34,61 @@
       --blush: #f5cbd7;
       --noir: #070d0d;
 
-      /* Light Editorial Mode (Cream Paper + Grey Brown Ink) */
-      --bg: #fff7ec;
-      --bg-elevated: #fffaf3;
+      /* Light Scrapbook Desk Mode */
+      --desk-bg: #f6e7e9;
+      --desk-grid: rgba(68, 47, 42, 0.08);
+      --page-bg: #fff7ec;
+      --page-edge: #f3e8da;
       --ink: #442f2a;
-      --ink-muted: rgba(68, 47, 42, 0.68);
+      --ink-muted: rgba(68, 47, 42, 0.72);
       --hairline: rgba(68, 47, 42, 0.16);
       --hairline-strong: rgba(68, 47, 42, 0.34);
-      --blush-tint: rgba(245, 203, 215, 0.35);
-      --blush-solid: #f5cbd7;
-      --shadow-soft: 0 18px 40px -18px rgba(7, 13, 13, 0.18);
+      --blush-strip: #f5cbd7;
+      --blush-soft: rgba(245, 203, 215, 0.45);
+      --scrap-note: #fffbf5;
+      --coil-metal: #442f2a;
+      --coil-hole: rgba(7, 13, 13, 0.28);
 
-      /* Typography */
       --font-serif: 'Instrument Serif', Georgia, serif;
       --font-script: 'Ballet', cursive;
     }
 
-    /* Noir Editorial Mode */
+    /* Noir Scrapbook Desk Mode */
     [data-theme="noir"] {
-      --bg: #070d0d;
-      --bg-elevated: #141211;
+      --desk-bg: #070d0d;
+      --desk-grid: rgba(245, 203, 215, 0.08);
+      --page-bg: #181312;
+      --page-edge: #241b19;
       --ink: #fff7ec;
-      --ink-muted: rgba(255, 247, 236, 0.68);
-      --hairline: rgba(255, 247, 236, 0.16);
-      --hairline-strong: rgba(245, 203, 215, 0.38);
-      --blush-tint: rgba(245, 203, 215, 0.16);
-      --shadow-soft: 0 22px 48px -18px rgba(0, 0, 0, 0.7);
+      --ink-muted: rgba(255, 247, 236, 0.72);
+      --hairline: rgba(255, 247, 236, 0.14);
+      --hairline-strong: rgba(245, 203, 215, 0.35);
+      --blush-strip: #f5cbd7;
+      --blush-soft: rgba(245, 203, 215, 0.16);
+      --scrap-note: #211917;
+      --coil-metal: #f5cbd7;
+      --coil-hole: rgba(0, 0, 0, 0.65);
     }
 
-    /* ==========================================================================
-       BASE & EDITORIAL TYPOGRAPHY
-       ========================================================================== */
     * {
       box-sizing: border-box;
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--desk-bg);
+      /* Subtle vintage graph-paper / lace desk mat backdrop */
+      background-image:
+        linear-gradient(to right, var(--desk-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--desk-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--ink);
       font-family: var(--font-serif);
       font-size: 19px;
-      line-height: 1.55;
-      letter-spacing: 0.012em;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
       transition: background-color 0.35s ease, color 0.35s ease;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Delicate archival paper grain overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.04;
-      background-image: radial-gradient(var(--ink) 0.75px, transparent 0.75px);
-      background-size: 4px 4px;
     }
 
     ::selection {
@@ -104,16 +100,23 @@
       font-family: var(--font-serif);
     }
 
-    /* Ballet needs generous size, optical sizing, and breathing room */
     .font-ballet {
       font-family: var(--font-script);
       font-optical-sizing: auto;
       font-weight: 400;
       font-style: normal;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    /* Spaced editorial micro-labels in Instrument Serif */
+    /* Bracketed Typewriter-Style Labels in Instrument Serif */
+    .bracket-label {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
     .micro-label {
       font-family: var(--font-serif);
       font-size: 13px;
@@ -123,45 +126,363 @@
     }
 
     /* ==========================================================================
-       HAIRLINE HEADER & EDITORIAL LINKS
+       FLOATING INDEX NAVIGATION BAR
        ========================================================================== */
-    .editorial-header {
+    .desk-nav {
       background-color: rgba(255, 247, 236, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--hairline);
       transition: background-color 0.35s ease, border-color 0.35s ease;
     }
-    [data-theme="noir"] .editorial-header {
+    [data-theme="noir"] .desk-nav {
       background-color: rgba(7, 13, 13, 0.88);
     }
 
-    .nav-link {
+    /* ==========================================================================
+       OPEN TWO-PAGE SPIRAL NOTEBOOK SPREAD
+       ========================================================================== */
+    .notebook-spread {
       position: relative;
-      padding-bottom: 2px;
-      transition: opacity 0.2s ease;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-radius: 6px;
+      box-shadow:
+        0 26px 55px -20px rgba(7, 13, 13, 0.28),
+        0 6px 16px -4px rgba(68, 47, 42, 0.12);
     }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 1px;
-      background-color: var(--ink);
-      transition: width 0.25s ease;
-    }
-    .nav-link:hover::after {
-      width: 100%;
+    @media (min-width: 820px) {
+      .notebook-spread {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
-    /* Editorial Buttons (Crisp, minimal, rounded-sm or pill) */
+    .notebook-page {
+      position: relative;
+      background-color: var(--page-bg);
+      padding: 36px 26px;
+      min-height: 520px;
+      border: 1px solid var(--hairline);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+      overflow: visible;
+    }
+    @media (min-width: 820px) {
+      .notebook-page {
+        padding: 44px 44px;
+        min-height: 580px;
+      }
+      .notebook-page-left {
+        border-radius: 6px 2px 2px 6px;
+        padding-right: 52px;
+        box-shadow:
+          inset -18px 0 24px -18px rgba(7, 13, 13, 0.18),
+          -4px 4px 0 -1px var(--page-edge),
+          -4px 4px 0 0 var(--hairline);
+      }
+      .notebook-page-right {
+        border-radius: 2px 6px 6px 2px;
+        padding-left: 52px;
+        box-shadow:
+          inset 18px 0 24px -18px rgba(7, 13, 13, 0.18),
+          4px 4px 0 -1px var(--page-edge),
+          4px 4px 0 0 var(--hairline);
+      }
+    }
+    @media (max-width: 819px) {
+      .notebook-page-left {
+        border-radius: 6px 6px 0 0;
+        border-bottom: 1px dashed var(--hairline-strong);
+      }
+      .notebook-page-right {
+        border-radius: 0 0 6px 6px;
+      }
+    }
+
+    /* Realistic Center Spiral Binding Rings (Desktop) */
+    .spiral-spine {
+      display: none;
+    }
+    @media (min-width: 820px) {
+      .spiral-spine {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        position: absolute;
+        top: 18px;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 44px;
+        z-index: 25;
+        pointer-events: none;
+      }
+    }
+    .spiral-ring {
+      position: relative;
+      width: 40px;
+      height: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .spiral-ring::before,
+    .spiral-ring::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--coil-hole);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    .spiral-wire {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 1px;
+      height: 8px;
+      border-top: 2.5px solid var(--coil-metal);
+      border-bottom: 1.5px solid rgba(255, 247, 236, 0.25);
+      border-radius: 999px;
+      transform: rotate(-4deg);
+      box-shadow: 0 2px 3px rgba(7, 13, 13, 0.28);
+    }
+
+    /* Physical Side Index Tabs on the Right Edge of the Notebook */
+    .page-tab-badge {
+      position: absolute;
+      top: 28px;
+      right: -28px;
+      writing-mode: vertical-rl;
+      background-color: var(--blush);
+      color: var(--noir);
+      padding: 12px 6px;
+      border-radius: 0 6px 6px 0;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(68, 47, 42, 0.16);
+      border-left: none;
+      box-shadow: 4px 4px 10px rgba(7, 13, 13, 0.12);
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .page-tab-badge {
+        display: block;
+      }
+    }
+
+    /* ==========================================================================
+       SCRAPBOOK COLLAGE ELEMENTS (BINDER CLIP, PAPERCLIP, STAMP, TAPE)
+       ========================================================================== */
+    .resume-clip-card {
+      position: relative;
+      display: inline-block;
+      background-color: var(--blush);
+      color: var(--noir);
+      padding: 14px 26px 12px 26px;
+      transform: rotate(-5deg);
+      border-radius: 2px;
+      box-shadow: 3px 6px 14px rgba(7, 13, 13, 0.16);
+      border: 1px solid rgba(68, 47, 42, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .resume-clip-card:hover {
+      transform: rotate(-2deg) translateY(-3px);
+      box-shadow: 5px 10px 20px rgba(7, 13, 13, 0.22);
+    }
+    .binder-clip {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 15px;
+      background-color: var(--noir);
+      border-radius: 2px 2px 0 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+    .binder-clip::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 4px;
+      width: 16px;
+      height: 11px;
+      border: 1.5px solid var(--grey-brown);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .scrap-note {
+      position: relative;
+      background-color: var(--scrap-note);
+      border: 1px solid var(--hairline);
+      padding: 20px 22px;
+      box-shadow: 2px 8px 18px -6px rgba(7, 13, 13, 0.16);
+      transform: rotate(-1.2deg);
+    }
+
+    .postage-stamp {
+      position: relative;
+      width: 78px;
+      height: 94px;
+      background-color: var(--cream);
+      color: var(--grey-brown);
+      padding: 6px;
+      transform: rotate(-6deg);
+      box-shadow: 2px 5px 12px rgba(7, 13, 13, 0.2);
+      border: 2px dashed rgba(68, 47, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .postage-stamp-inner {
+      width: 100%;
+      flex: 1;
+      background-color: var(--grey-brown);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 4px;
+    }
+
+    .blush-tape-strip {
+      background-color: var(--blush);
+      color: var(--noir);
+      padding: 7px 16px;
+      border-radius: 2px;
+      box-shadow: 0 2px 6px rgba(68, 47, 42, 0.1);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .blush-tape-strip:hover {
+      transform: translateY(-1px);
+      filter: brightness(0.98);
+    }
+
+    .blush-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 66px;
+      height: 20px;
+      background-color: rgba(245, 203, 215, 0.78);
+      border-left: 1px dashed rgba(68, 47, 42, 0.16);
+      border-right: 1px dashed rgba(68, 47, 42, 0.16);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .paperclip-pin {
+      position: absolute;
+      top: -16px;
+      left: 22px;
+      z-index: 20;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 3px rgba(7, 13, 13, 0.25));
+    }
+
+    /* ==========================================================================
+       INTERACTIVE POLAROIDS (CLICK TO 3D FLIP)
+       ========================================================================== */
+    .polaroid-wrap {
+      perspective: 1200px;
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+      user-select: none;
+    }
+    .polaroid-wrap:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+      z-index: 20;
+    }
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-wrap.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      background-color: #fffcf7;
+      color: #442f2a;
+      padding: 10px 10px 14px 10px;
+      border-radius: 2px;
+      border: 1px solid rgba(68, 47, 42, 0.14);
+      box-shadow: 0 12px 26px -10px rgba(7, 13, 13, 0.26);
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      background-color: #fff7ec;
+      background-image: linear-gradient(transparent 95%, rgba(68, 47, 42, 0.09) 95%);
+      background-size: 100% 24px;
+    }
+    .polaroid-photo {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: 1px;
+      filter: sepia(0.12) contrast(1.03) saturate(0.94);
+    }
+
+    /* ==========================================================================
+       PROJECT CLIPPING CARDS & BUTTONS
+       ========================================================================== */
+    .project-clipping {
+      position: relative;
+      background-color: var(--scrap-note);
+      border: 1px solid var(--hairline);
+      padding: 20px 22px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-clipping:hover {
+      transform: translateY(-3px);
+      border-color: var(--hairline-strong);
+      box-shadow: 0 12px 24px -12px rgba(7, 13, 13, 0.2);
+    }
+
+    .tag-pill {
+      font-size: 14px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background-color: var(--blush-soft);
+      color: var(--ink);
+      border: 1px solid rgba(68, 47, 42, 0.12);
+    }
+    [data-theme="noir"] .tag-pill {
+      border-color: rgba(245, 203, 215, 0.24);
+    }
+
     .btn-editorial {
       border: 1px solid var(--hairline-strong);
       background-color: transparent;
       color: var(--ink);
       border-radius: 999px;
-      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .btn-editorial:hover {
       background-color: var(--blush);
@@ -172,9 +493,9 @@
     .btn-editorial-solid {
       border: 1px solid var(--ink);
       background-color: var(--ink);
-      color: var(--bg);
+      color: var(--page-bg);
       border-radius: 999px;
-      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .btn-editorial-solid:hover {
       background-color: var(--blush);
@@ -182,102 +503,9 @@
       color: var(--noir);
     }
 
-    /* ==========================================================================
-       INTERACTIVE POLAROIDS (CLICK TO 3D FLIP + GENTLE HOVER)
-       ========================================================================== */
-    .polaroid-wrap {
-      perspective: 1200px;
-      cursor: pointer;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
-      user-select: none;
-    }
-    .polaroid-wrap:hover {
-      transform: rotate(0deg) translateY(-8px) scale(1.02) !important;
-      z-index: 25;
-    }
-    .polaroid-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .polaroid-wrap.is-flipped .polaroid-inner {
-      transform: rotateY(180deg);
-    }
-    .polaroid-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background-color: #fffcf7;
-      color: #442f2a;
-      padding: 11px 11px 42px 11px;
-      border-radius: 3px;
-      border: 1px solid rgba(68, 47, 42, 0.12);
-      box-shadow: 0 14px 32px -12px rgba(7, 13, 13, 0.22), 0 2px 6px rgba(68, 47, 42, 0.06);
-    }
-    [data-theme="noir"] .polaroid-face {
-      background-color: #fff7ec;
-      color: #442f2a;
-      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.72);
-    }
-    .polaroid-back {
-      transform: rotateY(180deg);
-      padding: 20px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
-      background-color: #fff7ec;
-      background-image: linear-gradient(transparent 95%, rgba(68, 47, 42, 0.08) 95%);
-      background-size: 100% 26px;
-    }
-
-    .polaroid-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 1px;
-      filter: sepia(0.14) contrast(1.03) saturate(0.92);
-      transition: filter 0.35s ease;
-    }
-    .polaroid-wrap:hover .polaroid-photo {
-      filter: sepia(0.06) contrast(1.04) saturate(1);
-    }
-
-    /* Translucent Blush Washi Tape */
-    .blush-tape {
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 68px;
-      height: 21px;
-      background-color: rgba(245, 203, 215, 0.78);
-      border-left: 1px dashed rgba(68, 47, 42, 0.14);
-      border-right: 1px dashed rgba(68, 47, 42, 0.14);
-      z-index: 10;
-      pointer-events: none;
-      box-shadow: 0 1px 3px rgba(68, 47, 42, 0.08);
-    }
-
-    /* ==========================================================================
-       EDITORIAL PROJECT ARCHIVE ROWS
-       ========================================================================== */
-    .archive-row {
-      border-bottom: 1px solid var(--hairline);
-      transition: background-color 0.25s ease, padding-left 0.25s ease;
-      cursor: pointer;
-    }
-    .archive-row:hover {
-      background-color: var(--blush-tint);
-      padding-left: 12px;
-    }
-
     .filter-link {
       color: var(--ink-muted);
-      padding-bottom: 3px;
+      padding-bottom: 2px;
       border-bottom: 1px solid transparent;
       transition: color 0.2s ease, border-color 0.2s ease;
     }
@@ -287,82 +515,8 @@
       border-bottom-color: var(--ink);
     }
 
-    .tag-pill {
-      font-size: 14px;
-      padding: 2px 11px;
-      border-radius: 999px;
-      background-color: var(--blush-tint);
-      color: var(--ink);
-      border: 1px solid rgba(68, 47, 42, 0.1);
-    }
-    [data-theme="noir"] .tag-pill {
-      border-color: rgba(245, 203, 215, 0.24);
-    }
-
     /* ==========================================================================
-       VINTAGE 4-FRAME PHOTOBOOTH STRIP (NOIR OR CREAM PAPER)
-       ========================================================================== */
-    .booth-stage {
-      position: relative;
-      padding: 18px 14px 10px 14px;
-    }
-    .booth-strip {
-      width: 174px;
-      padding: 11px 11px 16px 11px;
-      border-radius: 3px;
-      transform: rotate(-2.2deg);
-      box-shadow: 0 20px 42px -14px rgba(7, 13, 13, 0.34);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
-      position: relative;
-    }
-    .booth-strip:hover {
-      transform: rotate(0deg) translateY(-4px);
-    }
-    .booth-strip[data-paper="noir"] {
-      background-color: #070d0d;
-      color: #fff7ec;
-      border: 1px solid rgba(255, 247, 236, 0.14);
-    }
-    .booth-strip[data-paper="cream"] {
-      background-color: #fff7ec;
-      color: #442f2a;
-      border: 1px solid rgba(68, 47, 42, 0.16);
-    }
-
-    .booth-frames {
-      transition: filter 0.35s ease;
-    }
-    .booth-filter-warm { filter: sepia(0.18) contrast(1.06) saturate(0.95); }
-    .booth-filter-bw { filter: grayscale(1) contrast(1.22) brightness(0.96); }
-    .booth-filter-sepia { filter: sepia(0.65) contrast(1.05) brightness(0.95); }
-    .booth-filter-blush { filter: sepia(0.2) hue-rotate(-24deg) saturate(1.1) brightness(1.02); }
-
-    #booth-flash {
-      position: absolute;
-      inset: 0;
-      background-color: #fff7ec;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 20;
-      border-radius: 4px;
-    }
-    .is-flashing {
-      animation: shutter-flash 0.45s ease-out forwards;
-    }
-    @keyframes shutter-flash {
-      0% { opacity: 0.92; }
-      100% { opacity: 0; }
-    }
-    .is-developing {
-      animation: strip-develop 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes strip-develop {
-      0% { transform: translateY(-24px) rotate(-2.2deg); opacity: 0.3; }
-      100% { transform: translateY(0) rotate(-2.2deg); opacity: 1; }
-    }
-
-    /* ==========================================================================
-       SPINNING MINI VINYL RECORD
+       SPINNING MINI VINYL + RIBBON BURST + CROSS-STITCH MOTIFS
        ========================================================================== */
     .vinyl-disc {
       width: 54px;
@@ -374,7 +528,7 @@
       position: relative;
       flex-shrink: 0;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(7, 13, 13, 0.2);
+      box-shadow: 0 6px 14px rgba(7, 13, 13, 0.22);
     }
     .vinyl-disc::after {
       content: '';
@@ -387,27 +541,8 @@
       background-color: #fff7ec;
       transform: translate(-50%, -50%);
     }
-    .vinyl-spinning {
-      animation: spin-vinyl 4s linear infinite;
-    }
-    @keyframes spin-vinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ==========================================================================
-       SLIDE-OVER DOSSIER DRAWER & RIBBON PARTICLES
-       ========================================================================== */
-    .dossier-backdrop {
-      background-color: rgba(7, 13, 13, 0.42);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-    }
-    .dossier-panel {
-      background-color: var(--bg);
-      border-left: 1px solid var(--hairline-strong);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .vinyl-spinning { animation: spin-vinyl 4s linear infinite; }
+    @keyframes spin-vinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .ribbon-particle {
       position: fixed;
@@ -415,7 +550,7 @@
       z-index: 80;
       font-size: 16px;
       color: var(--blush);
-      text-shadow: 0 1px 2px rgba(68, 47, 42, 0.3);
+      text-shadow: 0 1px 2px rgba(68, 47, 42, 0.35);
       animation: ribbon-float 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes ribbon-float {
@@ -423,10 +558,48 @@
       100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
 
-    /* Gentle Scroll Reveal */
+    .stitch-motif {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      opacity: 0.52;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+      user-select: none;
+    }
+    .stitch-motif:hover {
+      opacity: 0.95;
+      color: var(--blush);
+      transform: scale(1.07) rotate(-3deg);
+    }
+    [data-theme="noir"] .stitch-motif {
+      color: var(--blush);
+      opacity: 0.62;
+    }
+    .stitch-motif-blush {
+      color: #d99aae;
+      opacity: 0.78;
+    }
+    [data-theme="noir"] .stitch-motif-blush {
+      color: var(--blush);
+      opacity: 0.7;
+    }
+
+    /* Slide-over Dossier Drawer */
+    .dossier-backdrop {
+      background-color: rgba(7, 13, 13, 0.45);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    .dossier-panel {
+      background-color: var(--page-bg);
+      border-left: 1px solid var(--hairline-strong);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(18px);
       transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
@@ -439,597 +612,644 @@
 <body data-theme="cream" class="min-h-screen">
 
   <!-- ========================================================================
-       WHISPER-QUIET HAIRLINE EDITORIAL HEADER
+       QUIET DESK NAVIGATION BAR
        ======================================================================== -->
-  <header class="editorial-header sticky top-0 z-40">
-    <div class="max-w-[960px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-      <!-- Left: Quiet Signature -->
-      <a href="#" class="font-serif-ed italic text-2xl tracking-tight hover:opacity-75 transition-opacity">
+  <header class="desk-nav sticky top-0 z-40">
+    <div class="max-w-[1040px] mx-auto px-5 h-14 flex items-center justify-between gap-4">
+      <a href="#cover" class="font-serif-ed italic text-2xl hover:opacity-75 transition-opacity">
         Aileen Kim
       </a>
 
-      <!-- Center: Editorial Navigation -->
-      <nav class="hidden sm:flex items-center gap-7 text-[15px] tracking-wide" style="color: var(--ink-muted);">
-        <a href="#work" class="nav-link hover:text-[var(--ink)]">Selected Works</a>
-        <a href="#snapshots" class="nav-link hover:text-[var(--ink)]">Snapshots</a>
-        <a href="#background" class="nav-link hover:text-[var(--ink)]">Background</a>
-        <a href="#currently" class="nav-link hover:text-[var(--ink)]">Currently</a>
+      <nav class="hidden sm:flex items-center gap-6 text-[15px]" style="color: var(--ink-muted);">
+        <a href="#cover" class="hover:text-[var(--ink)] transition-colors">01 | Cover</a>
+        <a href="#work" class="hover:text-[var(--ink)] transition-colors">02 | Works</a>
+        <a href="#snapshots" class="hover:text-[var(--ink)] transition-colors">03 | Snapshots</a>
+        <a href="#notes" class="hover:text-[var(--ink)] transition-colors">04 | Experience</a>
       </nav>
 
-      <!-- Right: Cream/Noir Mode Switch + Resume Link -->
-      <div class="flex items-center gap-4 text-[15px]">
+      <div class="flex items-center gap-4">
         <button
           type="button"
           id="theme-toggle"
-          class="micro-label hover:opacity-100 transition-opacity cursor-pointer"
+          class="micro-label hover:opacity-100 cursor-pointer"
           aria-label="Toggle Noir dark mode"
         >
           Noir
         </button>
-        <button
-          type="button"
-          onclick="showToast('Tip: Replace this link with your hosted resume.pdf')"
-          class="btn-editorial px-4 py-1 text-[15px]"
+        <a
+          href="Aileen_Kim_Resume_2028.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-editorial px-4 py-1 text-[15px] inline-block"
         >
           Resume ↗
-        </button>
+        </a>
       </div>
     </div>
   </header>
 
   <!-- ========================================================================
-       MAIN EDITORIAL CONTAINER
+       NOTEBOOK SPREADS RESTING ON THE DESK
        ======================================================================== -->
-  <main class="relative z-10 max-w-[960px] mx-auto px-5 sm:px-8 pb-24">
+  <main class="max-w-[1040px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
 
     <!-- ======================================================================
-         COVER / TITLE SCREEN — STRICTLY YOUR NAME + CURATED POLAROIDS
+         SPREAD 01 — SCRAPBOOK COVER
          ====================================================================== -->
-    <section
-      aria-labelledby="cover-heading"
-      class="reveal visible min-h-[82vh] flex flex-col items-center justify-center text-center py-12 sm:py-16"
-    >
-      <!-- Name Lockup: Airy Ballet Script + Crisp Instrument Serif -->
-      <h1
-        id="cover-heading"
-        class="flex flex-wrap items-baseline justify-center gap-x-4 sm:gap-x-6 mb-12 sm:mb-16 px-4"
-      >
-        <span class="font-ballet text-[72px] sm:text-[106px] md:text-[124px] leading-none py-2">
-          Aileen Kim
-        </span>
-      </h1>
+    <section id="cover" aria-labelledby="cover-heading" class="reveal visible">
+      <div class="notebook-spread">
+        <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
+        <span class="page-tab-badge">01 · Cover</span>
 
-      <!-- Curated Trio of Interactive 3D-Flip Polaroids -->
-      <div class="flex flex-wrap sm:flex-nowrap items-center justify-center gap-7 sm:gap-9 mb-14">
+        <!-- LEFT PAGE -->
+        <div class="notebook-page notebook-page-left flex flex-col justify-between gap-8">
+          <div class="flex items-start justify-between gap-4">
+            <a
+              href="Aileen_Kim_Resume_2028.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="resume-clip-card"
+              aria-label="Open Resume PDF"
+            >
+              <span class="binder-clip" aria-hidden="true"></span>
+              <span class="font-serif-ed italic text-2xl tracking-wide block leading-none">Resume</span>
+              <span class="block text-[11px] uppercase tracking-[0.2em] mt-1 opacity-75">pdf ↗</span>
+            </a>
 
-        <!-- Polaroid 1 -->
-        <div
-          class="polaroid-wrap w-[178px] sm:w-[206px] h-[222px] sm:h-[256px]"
-          style="transform: rotate(-4deg);"
-          tabindex="0"
-          role="button"
-          aria-label="Flip Polaroid: matcha & code"
-        >
-          <div class="blush-tape"></div>
-          <div class="polaroid-inner">
-            <div class="polaroid-face">
-              <!-- Swap src with your own photo, e.g. src="images/hero-1.jpg" -->
-              <img
-                src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?auto=format&fit=crop&w=480&q=80"
-                alt="Iced matcha and aesthetic desk setup"
-                class="polaroid-photo"
-                onerror="this.onerror=null;this.src='https://placehold.co/400x400/f5cbd7/442f2a?text=matcha+%2B+code';"
-              />
-              <p class="font-serif-ed italic text-[17px] text-center mt-2 leading-none" style="color: #442f2a;">
-                xcode &amp; iced matcha
-              </p>
+            <span
+              class="stitch-motif stitch-motif-blush mt-1"
+              data-stitch="bow"
+              data-cell="3.8"
+              style="transform: rotate(6deg);"
+              aria-hidden="true"
+            ></span>
+          </div>
+
+          <div class="text-center my-2">
+            <p class="bracket-label mb-1">[ AILEEN KIM'S ]</p>
+            <h1 id="cover-heading" class="font-ballet text-[76px] sm:text-[92px] leading-none py-1" style="color: var(--ink);">
+              Engineering
+            </h1>
+          </div>
+
+          <div class="relative pt-2 pb-4">
+            <div class="scrap-note max-w-[330px] mx-auto text-center space-y-1">
+              <div class="blush-tape" style="width: 58px; height: 17px; top: -9px;"></div>
+              <p class="bracket-label text-[14px]">[ Carnegie Mellon ECE ]</p>
+              <p class="bracket-label text-[14px]">[ SOFTWARE &amp; AI ]</p>
             </div>
-            <div class="polaroid-face polaroid-back">
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">01 · note</span>
-              <p class="font-serif-ed italic text-[18px] leading-snug" style="color: #442f2a;">
-                “late afternoon SwiftUI builds fueled by iced oat matcha.”
-              </p>
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">Pittsburgh · Oct</span>
+
+            <div class="postage-stamp -mt-8 sm:-mt-10 ml-0 sm:ml-1" aria-hidden="true">
+              <div class="postage-stamp-inner">
+                <span class="stitch-motif" data-stitch="butterfly" data-cell="2.1" style="color: #f5cbd7; opacity: 0.95;"></span>
+              </div>
+              <span class="text-[10px] tracking-[0.18em] uppercase leading-none pt-1">PIT &amp; LAS</span>
             </div>
           </div>
         </div>
 
-        <!-- Polaroid 2 (Center, Slightly Elevated) -->
-        <div
-          class="polaroid-wrap w-[186px] sm:w-[216px] h-[232px] sm:h-[268px] sm:-translate-y-4"
-          style="transform: rotate(1.5deg);"
-          tabindex="0"
-          role="button"
-          aria-label="Flip Polaroid: autumn on campus"
-        >
-          <div class="blush-tape" style="transform: translateX(-50%) rotate(2.5deg);"></div>
-          <div class="polaroid-inner">
-            <div class="polaroid-face">
-              <!-- Swap src with your own photo, e.g. src="images/hero-2.jpg" -->
-              <img
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=480&q=80"
-                alt="Soft pastel sky at golden hour"
-                class="polaroid-photo"
-                onerror="this.onerror=null;this.src='https://placehold.co/400x400/fff7ec/442f2a?text=golden+hour';"
-              />
-              <p class="font-serif-ed italic text-[17px] text-center mt-2 leading-none" style="color: #442f2a;">
-                golden hour walks
-              </p>
-            </div>
-            <div class="polaroid-face polaroid-back">
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">02 · note</span>
-              <p class="font-serif-ed italic text-[18px] leading-snug" style="color: #442f2a;">
-                “between ECE labs, research meetings, and film camera rolls.”
-              </p>
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">CMU · Nov</span>
+        <!-- RIGHT PAGE -->
+        <div class="notebook-page notebook-page-right flex flex-col justify-between gap-8">
+          <div class="flex items-center justify-between pt-1">
+            <p class="bracket-label text-[13px] opacity-70">[ PIT &amp; LAS ]</p>
+            <span
+              class="stitch-motif stitch-motif-blush"
+              data-stitch="star"
+              data-cell="3.4"
+              style="transform: rotate(-10deg);"
+              aria-hidden="true"
+            ></span>
+          </div>
+
+          <div class="text-center my-4 space-y-3">
+            <p class="font-ballet text-[80px] sm:text-[98px] leading-none py-1" style="color: var(--ink);">
+              Portfolio
+            </p>
+          </div>
+
+          <div class="space-y-2.5 max-w-[360px] w-full mx-auto">
+            <a
+              href="mailto:aileenk@andrew.cmu.edu"
+              id="copy-email-btn"
+              class="blush-tape-strip block w-full text-center cursor-pointer"
+              title="Click to send an email"
+            >
+              <span class="text-[14px] tracking-[0.12em] uppercase">[CONTACT]:</span>
+              <span class="italic text-[17px] ml-1.5">aileenk@andrew.cmu.edu</span>
+            </a>
+
+            <div class="blush-tape-strip flex items-center justify-center gap-7 text-[15px] tracking-wide">
+              <a href="https://github.com/aileenk080" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                GitHub ↗
+              </a>
+              <span class="opacity-40">·</span>
+              <a href="https://linkedin.com/in/aileenjkim" target="_blank" rel="noopener noreferrer" class="hover:underline">
+                LinkedIn ↗
+              </a>
+              <span class="opacity-40">·</span>
+              <a href="#work" class="hover:underline">
+                Works ↓
+              </a>
             </div>
           </div>
         </div>
-
-        <!-- Polaroid 3 -->
-        <div
-          class="polaroid-wrap w-[178px] sm:w-[206px] h-[222px] sm:h-[256px]"
-          style="transform: rotate(4deg);"
-          tabindex="0"
-          role="button"
-          aria-label="Flip Polaroid: desert dusk"
-        >
-          <div class="blush-tape" style="transform: translateX(-50%) rotate(-3deg);"></div>
-          <div class="polaroid-inner">
-            <div class="polaroid-face">
-              <!-- Swap src with your own photo, e.g. src="images/hero-3.jpg" -->
-              <img
-                src="https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?auto=format&fit=crop&w=480&q=80"
-                alt="Soft botanical and blush tones"
-                class="polaroid-photo"
-                onerror="this.onerror=null;this.src='https://placehold.co/400x400/442f2a/fff7ec?text=las+vegas';"
-              />
-              <p class="font-serif-ed italic text-[17px] text-center mt-2 leading-none" style="color: #442f2a;">
-                home in las vegas
-              </p>
-            </div>
-            <div class="polaroid-face polaroid-back">
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">03 · note</span>
-              <p class="font-serif-ed italic text-[18px] leading-snug" style="color: #442f2a;">
-                “cotton-candy desert skies and summer research back home.”
-              </p>
-              <span class="micro-label text-[11px]" style="color: rgba(68,47,42,0.55);">Las Vegas · Aug</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Subtle Hint + Scroll Cue -->
-      <div class="flex flex-col items-center gap-3">
-        <p class="italic text-[16px]" style="color: var(--ink-muted);">
-          click any polaroid to flip ۶ৎ
-        </p>
-        <a
-          href="#work"
-          class="micro-label hover:opacity-100 transition-opacity inline-flex items-center gap-1.5"
-          aria-label="Scroll to selected works"
-        >
-          <span>scroll</span>
-          <span>↓</span>
-        </a>
       </div>
     </section>
 
     <!-- ======================================================================
-         01 / SELECTED WORKS — EDITORIAL MAGAZINE ARCHIVE INDEX
+         SPREAD 02 — SELECTED WORKS (SCRAPBOOK PROJECT CLIPPINGS)
          ====================================================================== -->
-    <section id="work" aria-labelledby="work-heading" class="reveal pt-14 sm:pt-20">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6" style="border-bottom: 1px solid var(--hairline-strong);">
-        <div>
-          <span class="micro-label block mb-1">01 / Archive</span>
-          <h2 id="work-heading" class="flex items-baseline gap-3">
-            <span class="font-serif-ed text-4xl sm:text-5xl">Selected</span>
-            <span class="font-ballet text-[52px] sm:text-[64px] leading-none">Works</span>
-          </h2>
-        </div>
+    <section id="work" aria-labelledby="work-heading" class="reveal">
+      <div class="notebook-spread">
+        <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
+        <span class="page-tab-badge">02 · Works</span>
 
-        <!-- Editorial Filter Tabs -->
-        <div class="flex flex-wrap items-center gap-5 text-[16px]" role="tablist" aria-label="Filter projects">
-          <button type="button" class="filter-link active" data-filter="all">All</button>
-          <button type="button" class="filter-link" data-filter="ios">iOS &amp; Consumer</button>
-          <button type="button" class="filter-link" data-filter="ai">AI &amp; Research</button>
-          <button type="button" class="filter-link" data-filter="systems">Systems</button>
-        </div>
-      </div>
-
-      <!-- Editorial Rows -->
-      <div id="archive-list">
-
-        <!-- Row 1: UVBuddy -->
-        <article
-          class="archive-row py-7 flex flex-col md:flex-row md:items-center justify-between gap-4"
-          data-category="ios"
-          data-project-id="uvbuddy"
-          tabindex="0"
-          role="button"
-          aria-label="Open UVBuddy dossier"
-        >
-          <div class="md:max-w-[66%] space-y-1.5">
-            <div class="flex items-baseline gap-3">
-              <span class="micro-label">01</span>
-              <h3 class="font-serif-ed text-3xl">UVBuddy</h3>
-              <span class="italic text-[16px]" style="color: var(--ink-muted);">— iOS &amp; Consumer</span>
-            </div>
-            <p style="color: var(--ink-muted);">
-              Location-based UV tracking &amp; personalized SPF guidance. Shortlisted in the 2024 Broadcom Foundation Coolest Project (7,000+ entries).
-            </p>
-          </div>
-          <div class="flex flex-wrap md:flex-col items-start md:items-end justify-between gap-2.5">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">Swift</span>
-              <span class="tag-pill">CoreLocation</span>
-              <span class="tag-pill">OpenUV API</span>
-            </div>
-            <span class="italic text-[16px]">Read dossier →</span>
-          </div>
-        </article>
-
-        <!-- Row 2: Multi-Agent RAG Phishing Detection -->
-        <article
-          class="archive-row py-7 flex flex-col md:flex-row md:items-center justify-between gap-4"
-          data-category="ai"
-          data-project-id="phishing"
-          tabindex="0"
-          role="button"
-          aria-label="Open Multi-Agent RAG Phishing Detection dossier"
-        >
-          <div class="md:max-w-[66%] space-y-1.5">
-            <div class="flex items-baseline gap-3">
-              <span class="micro-label">02</span>
-              <h3 class="font-serif-ed text-3xl">Multi-Agent RAG Phishing Detection</h3>
-            </div>
-            <p style="color: var(--ink-muted);">
-              Multi-agent retrieval pipeline for phishing detection benchmarked against Python baselines; co-authored undergraduate research paper.
-            </p>
-          </div>
-          <div class="flex flex-wrap md:flex-col items-start md:items-end justify-between gap-2.5">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">Python</span>
-              <span class="tag-pill">LLMs</span>
-              <span class="tag-pill">RAG</span>
-            </div>
-            <span class="italic text-[16px]">Read dossier →</span>
-          </div>
-        </article>
-
-        <!-- Row 3: On-Device Named Entity Recognition -->
-        <article
-          class="archive-row py-7 flex flex-col md:flex-row md:items-center justify-between gap-4"
-          data-category="ai"
-          data-project-id="ner"
-          tabindex="0"
-          role="button"
-          aria-label="Open On-Device Named Entity Recognition dossier"
-        >
-          <div class="md:max-w-[66%] space-y-1.5">
-            <div class="flex items-baseline gap-3">
-              <span class="micro-label">03</span>
-              <h3 class="font-serif-ed text-3xl">On-Device Named Entity Recognition</h3>
-            </div>
-            <p style="color: var(--ink-muted);">
-              Lightweight structured information extraction benchmarked across CoNLL-2003 and CrossNER using DSPy and Hugging Face.
-            </p>
-          </div>
-          <div class="flex flex-wrap md:flex-col items-start md:items-end justify-between gap-2.5">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">Python</span>
-              <span class="tag-pill">DSPy</span>
-              <span class="tag-pill">Hugging Face</span>
-            </div>
-            <span class="italic text-[16px]">Read dossier →</span>
-          </div>
-        </article>
-
-        <!-- Row 4: Digital Systems & Hardware Architecture -->
-        <article
-          class="archive-row py-7 flex flex-col md:flex-row md:items-center justify-between gap-4"
-          data-category="systems"
-          data-project-id="systems"
-          tabindex="0"
-          role="button"
-          aria-label="Open Digital Systems & Hardware Architecture dossier"
-        >
-          <div class="md:max-w-[66%] space-y-1.5">
-            <div class="flex items-baseline gap-3">
-              <span class="micro-label">04</span>
-              <h3 class="font-serif-ed text-3xl">Digital Systems &amp; Hardware Architecture</h3>
-            </div>
-            <p style="color: var(--ink-muted);">
-              Pipelined digital datapaths, FSM synthesis, and low-level systems engineering labs built in SystemVerilog and C on Linux.
-            </p>
-          </div>
-          <div class="flex flex-wrap md:flex-col items-start md:items-end justify-between gap-2.5">
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">SystemVerilog</span>
-              <span class="tag-pill">C</span>
-              <span class="tag-pill">Linux</span>
-            </div>
-            <span class="italic text-[16px]">Read dossier →</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         02 / ABOUT & INTERACTIVE VINTAGE NOIR PHOTOBOOTH STRIP
-         ====================================================================== -->
-    <section id="snapshots" aria-labelledby="snapshots-heading" class="reveal pt-24 sm:pt-28">
-      <div class="grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
-
-        <!-- Left: Editorial Bio & Links -->
-        <div class="space-y-6">
+        <!-- LEFT PAGE: Works Header + Filter + Projects 01 & 02 -->
+        <div class="notebook-page notebook-page-left flex flex-col justify-between gap-6">
           <div>
-            <span class="micro-label block mb-1">02 / Beyond the Terminal</span>
-            <h2 id="snapshots-heading" class="flex flex-wrap items-baseline gap-x-3">
-              <span class="font-serif-ed text-4xl sm:text-5xl">Warmth, clarity &amp;</span>
-              <span class="font-ballet text-[54px] sm:text-[66px] leading-none">craft</span>
-            </h2>
-          </div>
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div>
+                <p class="bracket-label text-[13px] opacity-75">[ 01 / PROJECTS ]</p>
+                <h2 id="work-heading" class="flex items-baseline gap-2.5 mt-1">
+                  <span class="font-serif-ed text-4xl">Selected</span>
+                  <span class="font-ballet text-[52px] leading-none">Works</span>
+                </h2>
+              </div>
+              <span
+                class="stitch-motif mt-2"
+                data-stitch="butterfly"
+                data-cell="3.0"
+                style="transform: rotate(10deg);"
+                aria-hidden="true"
+              ></span>
+            </div>
 
-          <p style="color: var(--ink-muted);">
-            I’m an Electrical &amp; Computer Engineering student at Carnegie Mellon University building consumer apps, applied AI pipelines, and low-level systems. I love the intersection where thoughtful design meets rigorous engineering.
-          </p>
-          <p style="color: var(--ink-muted);">
-            Outside of technical work, I love taking photos of nature and the lovely people in my life, eating yummy food, searching for the best coffee spots, and listening to music.
-          </p>
+            <!-- Category Filter Links -->
+            <div class="flex flex-wrap items-center gap-4 text-[15px] pb-4 mb-6" style="border-bottom: 1px solid var(--hairline);" role="tablist">
+              <button type="button" class="filter-link active" data-filter="all">All</button>
+              <button type="button" class="filter-link" data-filter="ios">iOS &amp; Consumer</button>
+              <button type="button" class="filter-link" data-filter="ai">AI &amp; Research</button>
+              <button type="button" class="filter-link" data-filter="systems">Systems</button>
+            </div>
 
-          <!-- Clean Recruiter Links -->
-          <div class="pt-4 flex flex-wrap items-center gap-3" style="border-top: 1px solid var(--hairline);">
-            <button type="button" id="copy-email-btn" class="btn-editorial-solid px-5 py-1.5 text-[16px]">
-              Copy Email
-            </button>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn-editorial px-4 py-1.5 text-[16px]">
-              GitHub ↗
-            </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn-editorial px-4 py-1.5 text-[16px]">
-              LinkedIn ↗
-            </a>
+            <!-- Project Clippings (Left Page) -->
+            <div class="space-y-5">
+              <!-- Project 01: UVBuddy -->
+              <article
+                class="project-clipping"
+                data-category="ios"
+                data-project-id="uvbuddy"
+                tabindex="0"
+                role="button"
+                aria-label="Open UVBuddy details"
+              >
+                <div class="blush-tape" style="width: 52px; height: 15px; top: -8px; left: 26%; transform: rotate(-3deg);"></div>
+                <div class="flex items-baseline justify-between gap-2 mb-1">
+                  <h3 class="text-2xl">01 · UVBuddy</h3>
+                  <span class="italic text-[15px]" style="color: var(--ink-muted);">iOS</span>
+                </div>
+                <p class="text-[17px] mb-3" style="color: var(--ink-muted);">
+                  Swift iOS app combining CoreLocation UV tracking with AI image analysis to predict Fitzpatrick skin types and recommend SPF. Shortlisted out of 7,000+ entries in the 2024 Broadcom Coolest Project.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="tag-pill">Swift</span>
+                    <span class="tag-pill">Xcode</span>
+                    <span class="tag-pill">CoreLocation</span>
+                  </div>
+                  <span class="italic text-[15px]">Read more →</span>
+                </div>
+              </article>
+
+              <!-- Project 02: Multi-Agent LLM & RAG Cybersecurity -->
+              <article
+                class="project-clipping"
+                data-category="ai"
+                data-project-id="cybersecurity"
+                tabindex="0"
+                role="button"
+                aria-label="Open Multi-Agent LLM & RAG Cybersecurity details"
+              >
+                <div class="blush-tape" style="width: 52px; height: 15px; top: -8px; left: 74%; transform: rotate(2.5deg);"></div>
+                <div class="flex items-baseline justify-between gap-2 mb-1">
+                  <h3 class="text-2xl">02 · Multi-Agent LLM &amp; RAG</h3>
+                  <span class="italic text-[15px]" style="color: var(--ink-muted);">AI Research</span>
+                </div>
+                <p class="text-[17px] mb-3" style="color: var(--ink-muted);">
+                  Python data pipelines and a multi-agent LLM and RAG framework for cybersecurity, optimized for GPU benchmarking and co-authored in a forthcoming paper.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap gap-1.5">
+                    <span class="tag-pill">Python</span>
+                    <span class="tag-pill">LLMs</span>
+                    <span class="tag-pill">RAG</span>
+                  </div>
+                  <span class="italic text-[15px]">Read more →</span>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
 
-        <!-- Right: Interactive Vintage 4-Frame Photobooth Strip -->
-        <div class="flex flex-col items-center">
-          <div class="booth-stage">
-            <div id="booth-flash" aria-hidden="true"></div>
+        <!-- RIGHT PAGE: Projects 03 & 04 + Pinned Note -->
+        <div class="notebook-page notebook-page-right flex flex-col justify-between gap-6">
+          <div class="space-y-5 pt-2 sm:pt-12">
+            <!-- Project 03: On-Device NER -->
+            <article
+              class="project-clipping"
+              data-category="ai"
+              data-project-id="ner"
+              tabindex="0"
+              role="button"
+              aria-label="Open On-Device Named Entity Recognition details"
+            >
+              <div class="blush-tape" style="width: 52px; height: 15px; top: -8px; left: 30%; transform: rotate(2deg);"></div>
+              <div class="flex items-baseline justify-between gap-2 mb-1">
+                <h3 class="text-2xl">03 · On-Device NER</h3>
+                <span class="italic text-[15px]" style="color: var(--ink-muted);">Applied NLP</span>
+              </div>
+              <p class="text-[17px] mb-3" style="color: var(--ink-muted);">
+                Python evaluation pipelines benchmarking on-device Named Entity Recognition and information extraction models across accuracy, latency, and output reliability.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">NLP</span>
+                  <span class="tag-pill">On-Device ML</span>
+                </div>
+                <span class="italic text-[15px]">Read more →</span>
+              </div>
+            </article>
 
-            <!-- Noir/Cream Switchable Photobooth Strip -->
-            <div id="booth-strip" class="booth-strip" data-paper="noir">
-              <div class="blush-tape" style="width: 54px; height: 17px; top: -9px;"></div>
+            <!-- Project 04: VGA Breakout on FPGA -->
+            <article
+              class="project-clipping"
+              data-category="systems"
+              data-project-id="breakout"
+              tabindex="0"
+              role="button"
+              aria-label="Open VGA Breakout details"
+            >
+              <div class="blush-tape" style="width: 52px; height: 15px; top: -8px; left: 68%; transform: rotate(-2.5deg);"></div>
+              <div class="flex items-baseline justify-between gap-2 mb-1">
+                <h3 class="text-2xl">04 · VGA Breakout</h3>
+                <span class="italic text-[15px]" style="color: var(--ink-muted);">FPGA Systems</span>
+              </div>
+              <p class="text-[17px] mb-3" style="color: var(--ink-muted);">
+                Real-time 800×600@60Hz VGA Breakout game synthesized in SystemVerilog on a Boolean Board FPGA with custom timing, frameless RGB rendering, and hardware threads.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="tag-pill">SystemVerilog</span>
+                  <span class="tag-pill">Vivado</span>
+                  <span class="tag-pill">FPGA</span>
+                </div>
+                <span class="italic text-[15px]">Read more →</span>
+              </div>
+            </article>
+          </div>
 
-              <div id="booth-frames" class="booth-frames booth-filter-warm space-y-2">
-                <!-- Frame 1 -->
-                <div class="h-[88px] overflow-hidden rounded-[1px] bg-[#2b1e1b]">
-                  <!-- Replace with images/pb-1.jpg -->
+          <div class="flex items-center justify-between pt-4" style="border-top: 1px dashed var(--hairline-strong);">
+            <p class="italic text-[16px]" style="color: var(--ink-muted);">
+              click any card to see the full breakdown ✦
+            </p>
+            <span class="stitch-motif stitch-motif-blush" data-stitch="heart" data-cell="2.4" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPREAD 03 — BEYOND THE TERMINAL & POLAROIDS
+         ====================================================================== -->
+    <section id="snapshots" aria-labelledby="snapshots-heading" class="reveal">
+      <div class="notebook-spread">
+        <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
+        <span class="page-tab-badge">03 · Snapshots</span>
+
+        <!-- LEFT PAGE: Personal Bio -->
+        <div class="notebook-page notebook-page-left flex flex-col justify-between gap-8">
+          <div class="space-y-4">
+            <p class="bracket-label text-[13px] opacity-75">[ 02 / OFF THE CLOCK ]</p>
+            <h2 id="snapshots-heading" class="flex flex-wrap items-baseline gap-x-2.5">
+              <span class="font-serif-ed text-4xl">Warmth, clarity &amp;</span>
+              <span class="font-ballet text-[52px] leading-none">craft</span>
+            </h2>
+            <p class="text-[18px]" style="color: var(--ink-muted);">
+              I’m an Electrical &amp; Computer Engineering student at Carnegie Mellon University building consumer apps, applied AI pipelines, and digital hardware systems.
+            </p>
+            <p class="text-[18px]" style="color: var(--ink-muted);">
+              Outside of technical work, I love taking photos—of nature, my friends, myself, and people in general—eating really good food, searching for the best local coffee, and always having music playing.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4" style="border-top: 1px dashed var(--hairline-strong);">
+            <p class="italic text-[16px]" style="color: var(--ink-muted);">
+              pittsburgh, pa · las vegas, nv
+            </p>
+            <span class="stitch-motif stitch-motif-blush" data-stitch="heart" data-cell="2.4" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: Two Interactive Taped Polaroids -->
+        <div class="notebook-page notebook-page-right flex flex-col items-center justify-center gap-6 relative">
+          <span
+            class="stitch-motif stitch-motif-blush absolute top-7 right-8"
+            data-stitch="star"
+            data-cell="3.4"
+            style="transform: rotate(12deg);"
+            aria-hidden="true"
+          ></span>
+
+          <div class="flex flex-wrap items-center justify-center gap-6 py-4">
+            <!-- Polaroid A: Coffee -->
+            <div
+              class="polaroid-wrap w-[166px] sm:w-[182px] h-[206px] sm:h-[226px]"
+              style="transform: rotate(-4deg);"
+              tabindex="0"
+              role="button"
+              aria-label="Flip Polaroid: chasing good coffee"
+            >
+              <div class="blush-tape" style="width: 52px; height: 16px; top: -8px;"></div>
+              <div class="polaroid-inner">
+                <div class="polaroid-face">
                   <img
-                    src="images/DSC03542.JPG"
-                    alt="Coffee table moment"
-                    class="w-full h-full object-cover"
-                    onerror="this.onerror=null;this.src='https://placehold.co/320x180/442f2a/fff7ec?text=01';"
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=420&q=80"
+                    alt="Coffee cup at a cafe"
+                    class="polaroid-photo object-center"
+                    onerror="this.onerror=null;this.src='https://placehold.co/360x360/f5cbd7/442f2a?text=coffee';"
                   />
+                  <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
+                    chasing good coffee
+                  </p>
                 </div>
-                <!-- Frame 2 -->
-                <div class="h-[88px] overflow-hidden rounded-[1px] bg-[#2b1e1b]">
-                  <!-- Replace with images/pb-2.jpg -->
-                  <img
-                    src="images/IMG_0668.JPG"
-                    alt="Warm editorial interior"
-                    class="w-full h-full object-cover object-[50%_80%]"
-                    onerror="this.onerror=null;this.src='https://placehold.co/320x180/f5cbd7/442f2a?text=02';"
-                  />
-                </div>
-                <!-- Frame 3 -->
-                <div class="h-[88px] overflow-hidden rounded-[1px] bg-[#2b1e1b]">
-                  <!-- Replace with images/pb-3.jpg -->
-                  <img
-                    src="images/IMG_5439.JPG"
-                    alt="Soft florals on film"
-                    class="w-full h-full object-cover"
-                    onerror="this.onerror=null;this.src='https://placehold.co/320x180/fff7ec/442f2a?text=03';"
-                  />
-                </div>
-                <!-- Frame 4 -->
-                <div class="h-[88px] overflow-hidden rounded-[1px] bg-[#2b1e1b]">
-                  <!-- Replace with images/pb-4.jpg -->
-                  <img
-                    src="images/IMG_6772.JPG"
-                    alt="Notebook and study aesthetic"
-                    class="w-full h-full object-cover object-[50%_50%]"
-                    onerror="this.onerror=null;this.src='https://placehold.co/320x180/442f2a/f5cbd7?text=04';"
-                  />
+                <div class="polaroid-face polaroid-back">
+                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">cafe log</span>
+                  <p class="font-serif-ed italic text-[16px] leading-snug" style="color: #442f2a;">
+                    “always hunting for the next great iced latte or quiet neighborhood cafe.”
+                  </p>
+                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
                 </div>
               </div>
+            </div>
 
-              <!-- Vintage Strip Footer Stamp -->
-              <div class="mt-3 text-center">
-                <p class="font-serif-ed italic text-[15px] tracking-widest opacity-90">
-                  my faves!
+            <!-- Polaroid B: Good Food -->
+            <div
+              class="polaroid-wrap w-[166px] sm:w-[182px] h-[206px] sm:h-[226px]"
+              style="transform: rotate(3.5deg);"
+              tabindex="0"
+              role="button"
+              aria-label="Flip Polaroid: good food and company"
+            >
+              <div class="blush-tape" style="width: 52px; height: 16px; top: -8px; transform: translateX(-50%) rotate(3deg);"></div>
+              <div class="polaroid-inner">
+                <div class="polaroid-face">
+                  <img
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=420&q=80"
+                    alt="Table spread of good food"
+                    class="polaroid-photo object-center"
+                    onerror="this.onerror=null;this.src='https://placehold.co/360x360/442f2a/fff7ec?text=good+food';"
+                  />
+                  <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
+                    good food &amp; friends
+                  </p>
+                </div>
+                <div class="polaroid-face polaroid-back">
+                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">table notes</span>
+                  <p class="font-serif-ed italic text-[16px] leading-snug" style="color: #442f2a;">
+                    “best days always end with a full table, great food, and friends.”
+                  </p>
+                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="italic text-[15px]" style="color: var(--ink-muted);">
+            click a polaroid to flip ۶ৎ
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPREAD 04 — EXPERIENCE, TOOLKIT & CURRENTLY IN ROTATION
+         ====================================================================== -->
+    <section id="notes" aria-labelledby="notes-heading" class="reveal">
+      <div class="notebook-spread">
+        <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
+        <span class="page-tab-badge">04 · Notes</span>
+
+        <!-- LEFT PAGE: Experience / Research / Toolkit Tabs -->
+        <div class="notebook-page notebook-page-left flex flex-col justify-between gap-6">
+          <div>
+            <p class="bracket-label text-[13px] opacity-75">[ 03 / EXPERIENCE ]</p>
+            <h2 id="notes-heading" class="flex items-baseline gap-2.5 mt-1 mb-4">
+              <span class="font-serif-ed text-4xl">Experience &amp;</span>
+              <span class="font-ballet text-[50px] leading-none">Toolkit</span>
+            </h2>
+
+            <div class="flex items-center gap-6 text-[16px] pb-3 mb-5" style="border-bottom: 1px solid var(--hairline);" role="tablist">
+              <button type="button" class="bg-tab filter-link active" data-tab="exp">Experience</button>
+              <button type="button" class="bg-tab filter-link" data-tab="research">Research</button>
+              <button type="button" class="bg-tab filter-link" data-tab="toolkit">Toolkit</button>
+            </div>
+
+            <!-- Tab 1: Experience -->
+            <div id="panel-exp" class="bg-panel space-y-3.5">
+              <div class="pb-3" style="border-bottom: 1px dashed var(--hairline);">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Korean–English Interpreter &amp; Ops</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">2026 - Present</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  CES &amp; Cosmoprof Las Vegas — Bilingual booth operations, technical product translation, and client communication for Korean exhibitors.
+                </p>
+              </div>
+
+              <div class="pb-3" style="border-bottom: 1px dashed var(--hairline);">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Assistant Software Developer · Excel Academy</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">Aug – Nov 2024</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  Engineered an automated API messaging system for 200+ students and 30+ tutors, cutting manual coordination time by 40%.
+                </p>
+              </div>
+
+              <div class="pb-3" style="border-bottom: 1px dashed var(--hairline);">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Brand Representative · Hollister</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">2023 - Present</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  Delivered customer service and managed high-volume cashier operations during peak retail hours.
+                </p>
+              </div>
+
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Co-Chair of Events · Build18</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">Apr 2026 – Present</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  Lead logistics for Build18 Tech Talks (5+ sessions, 200+ attendees) and coordinate venues, catering, and RSVP pipelines for 100+ teams.
                 </p>
               </div>
             </div>
+
+            <!-- Tab 2: Research -->
+            <div id="panel-research" class="bg-panel hidden space-y-5">
+              <div class="pb-4" style="border-bottom: 1px dashed var(--hairline);">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Undergraduate Research Assistant · CMU LTI</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">Aug 2026 – Present</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  Benchmarking on-device NER and information extraction models across accuracy, latency, and output reliability (F1 scores &amp; format adherence).
+                </p>
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-xl">Undergraduate Research Assistant · UNLV IIS Lab</h3>
+                  <span class="italic text-[14px] shrink-0" style="color: var(--ink-muted);">Jun 2026 – Present</span>
+                </div>
+                <p class="text-[16px]" style="color: var(--ink-muted);">
+                  Architected Python pipelines and a multi-agent LLM &amp; RAG framework for cybersecurity, optimized for GPU benchmarking; co-authoring a forthcoming paper.
+                </p>
+              </div>
+            </div>
+
+            <!-- Tab 3: Toolkit -->
+            <div id="panel-toolkit" class="bg-panel hidden space-y-4">
+              <div>
+                <span class="micro-label block mb-2">Languages</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Java</span>
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">HTML/CSS</span>
+                  <span class="tag-pill">SystemVerilog</span>
+                  <span class="tag-pill">C/C#</span>
+                  <span class="tag-pill">Swift</span>
+                  <span class="tag-pill">MATLAB</span>
+                </div>
+              </div>
+              <div>
+                <span class="micro-label block mb-2">Hardware</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="tag-pill">FPGA (Boolean Board)</span>
+                  <span class="tag-pill">Breadboarding</span>
+                  <span class="tag-pill">Arduino</span>
+                  <span class="tag-pill">Raspberry Pi</span>
+                  <span class="tag-pill">Circuit Prototyping</span>
+                </div>
+              </div>
+              <div>
+                <span class="micro-label block mb-2">Platforms</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Visual Studio Code</span>
+                  <span class="tag-pill">Git/GitHub</span>
+                  <span class="tag-pill">Xcode</span>
+                  <span class="tag-pill">Vivado</span>
+                  <span class="tag-pill">Linux</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Tactile Photobooth Controls -->
-          <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
-            <button type="button" id="booth-paper-btn" class="btn-editorial px-3.5 py-1 text-[14px]">
-              Paper: <span id="booth-paper-label" class="italic">Noir</span>
-            </button>
-            <button type="button" id="booth-filter-btn" class="btn-editorial px-3.5 py-1 text-[14px]">
-              Film: <span id="booth-filter-label" class="italic">Warm</span>
-            </button>
-            <button type="button" id="booth-flash-btn" class="btn-editorial-solid px-3.5 py-1 text-[14px]">
-              Snap ✦
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         03 / BACKGROUND (EXPERIENCE, RESEARCH & TOOLKIT TABS)
-         ====================================================================== -->
-    <section id="background" aria-labelledby="background-heading" class="reveal pt-24 sm:pt-28">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6" style="border-bottom: 1px solid var(--hairline-strong);">
-        <div>
-          <span class="micro-label block mb-1">03 / Curriculum</span>
-          <h2 id="background-heading" class="flex items-baseline gap-3">
-            <span class="font-serif-ed text-4xl sm:text-5xl">Experience &amp;</span>
-            <span class="font-ballet text-[52px] sm:text-[64px] leading-none">Toolkit</span>
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-6 text-[16px]" role="tablist">
-          <button type="button" class="bg-tab filter-link active" data-tab="exp">Experience</button>
-          <button type="button" class="bg-tab filter-link" data-tab="research">Research</button>
-          <button type="button" class="bg-tab filter-link" data-tab="toolkit">Toolkit</button>
-        </div>
-      </div>
-
-      <!-- Tab 1: Experience -->
-      <div id="panel-exp" class="bg-panel divide-y" style="border-color: var(--hairline);">
-        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <div>
-            <h3 class="text-2xl">Korean–English Interpreter &amp; Operations</h3>
-            <p style="color: var(--ink-muted);">CES &amp; Cosmoprof Las Vegas — Technical translation &amp; exhibitor operations</p>
-          </div>
-          <span class="italic text-[16px] shrink-0" style="color: var(--ink-muted);">2026</span>
-        </div>
-        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2" style="border-color: var(--hairline);">
-          <div>
-            <h3 class="text-2xl">Independent iOS Developer</h3>
-            <p style="color: var(--ink-muted);">UVBuddy — End-to-end Swift product design, CoreLocation &amp; REST API integration</p>
-          </div>
-          <span class="italic text-[16px] shrink-0" style="color: var(--ink-muted);">2024 – Present</span>
-        </div>
-      </div>
-
-      <!-- Tab 2: Research -->
-      <div id="panel-research" class="bg-panel hidden divide-y" style="border-color: var(--hairline);">
-        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <div>
-            <h3 class="text-2xl">Undergraduate Researcher — Applied NLP &amp; On-Device NER</h3>
-            <p style="color: var(--ink-muted);">Carnegie Mellon University · Lightweight extraction pipelines on CoNLL-2003 &amp; CrossNER</p>
-          </div>
-          <span class="italic text-[16px] shrink-0" style="color: var(--ink-muted);">2026 – Present</span>
-        </div>
-        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2" style="border-color: var(--hairline);">
-          <div>
-            <h3 class="text-2xl">Summer Undergraduate Researcher — Multi-Agent Security</h3>
-            <p style="color: var(--ink-muted);">University of Nevada, Las Vegas · Co-authored paper on RAG-augmented phishing detection</p>
-          </div>
-          <span class="italic text-[16px] shrink-0" style="color: var(--ink-muted);">Summer 2026</span>
-        </div>
-      </div>
-
-      <!-- Tab 3: Toolkit -->
-      <div id="panel-toolkit" class="bg-panel hidden py-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
-        <div>
-          <span class="micro-label block mb-3">Languages</span>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag-pill">Python</span>
-            <span class="tag-pill">Swift</span>
-            <span class="tag-pill">C / C++</span>
-            <span class="tag-pill">SystemVerilog</span>
-            <span class="tag-pill">JavaScript</span>
-          </div>
-        </div>
-        <div>
-          <span class="micro-label block mb-3">AI &amp; Mobile</span>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag-pill">PyTorch</span>
-            <span class="tag-pill">DSPy</span>
-            <span class="tag-pill">Hugging Face</span>
-            <span class="tag-pill">RAG Agents</span>
-            <span class="tag-pill">SwiftUI</span>
-          </div>
-        </div>
-        <div>
-          <span class="micro-label block mb-3">Systems &amp; Craft</span>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag-pill">Linux / Bash</span>
-            <span class="tag-pill">Git &amp; GitHub</span>
-            <span class="tag-pill">Xcode</span>
-            <span class="tag-pill">Marimo</span>
-            <span class="tag-pill">Figma</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         04 / CURRENTLY & MINI VINYL + GUESTBOOK RIBBON
-         ====================================================================== -->
-    <section id="currently" aria-labelledby="currently-heading" class="reveal pt-24 sm:pt-28">
-      <div class="pb-5 mb-8" style="border-bottom: 1px solid var(--hairline-strong);">
-        <span class="micro-label block mb-1">04 / Little Things</span>
-        <h2 id="currently-heading" class="flex items-baseline gap-3">
-          <span class="font-serif-ed text-4xl">Currently</span>
-          <span class="font-ballet text-[48px] leading-none">in rotation</span>
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 pb-14" style="border-bottom: 1px solid var(--hairline);">
-        <!-- Column 1: Building -->
-        <div class="space-y-2">
-          <span class="micro-label">Building</span>
-          <p class="text-2xl">UVBuddy 2.0</p>
-          <p class="text-[17px]" style="color: var(--ink-muted);">
-            Refining skin-type onboarding &amp; Lock Screen UV widgets.
+          <p class="italic text-[15px]" style="color: var(--ink-muted);">
+            Carnegie Mellon University · B.S. Electrical &amp; Computer Engineering '28
           </p>
         </div>
 
-        <!-- Column 2: Spinning Now (Interactive Vinyl) -->
-        <div class="space-y-2">
-          <span class="micro-label">On Repeat</span>
-          <div class="flex items-center gap-4 pt-1">
-            <button
-              type="button"
-              id="vinyl-btn"
-              class="vinyl-disc"
-              aria-label="Toggle spinning vinyl record"
-              title="Click to spin"
-            ></button>
+        <!-- RIGHT PAGE: Currently in Rotation -->
+        <div class="notebook-page notebook-page-right flex flex-col justify-between gap-7">
+          <div class="space-y-6">
             <div>
-              <p class="text-2xl leading-tight">Laufey</p>
-              <p id="vinyl-status" class="italic text-[16px]" style="color: var(--ink-muted);">
-                click vinyl to spin
-              </p>
+              <p class="bracket-label text-[13px] opacity-75">[ 04 / CURRENTLY ]</p>
+              <h2 class="flex items-baseline gap-2.5 mt-1">
+                <span class="font-serif-ed text-4xl">Currently</span>
+                <span class="font-ballet text-[48px] leading-none">in rotation</span>
+              </h2>
             </div>
-          </div>
-        </div>
 
-        <!-- Column 3: Leave a Ribbon -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="micro-label">Guestbook</span>
-            <span class="italic text-[16px]" style="color: var(--ink-muted);">
-              <span id="ribbon-count">24</span> ribbons ۶ৎ
-            </span>
-          </div>
-          <button
-            type="button"
-            id="ribbon-btn"
-            class="btn-editorial w-full py-2 text-[16px]"
-          >
-            Leave a Ribbon ۶ৎ
-          </button>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-baseline gap-2.5">
+                  <span class="micro-label">Music</span>
+                  <p class="text-2xl leading-none">On Repeat</p>
+                </div>
+                <span class="stitch-motif" data-stitch="music" data-cell="2.4" aria-hidden="true"></span>
+              </div>
+              <div class="rounded-sm overflow-hidden" style="border: 1px dashed var(--hairline-strong);">
+                <iframe data-testid="embed-iframe" style="border-radius:12px; display:block;" src="https://open.spotify.com/embed/playlist/7lmOvG2gX8KhosLtx3uuRM?utm_source=generator&si=e73733669a09467b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              </div>
+            </div>
+            <!-- Contact Me Form -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="micro-label inline-flex items-center gap-2">
+                  Send a Note
+                  <span class="stitch-motif stitch-motif-blush" data-stitch="heart" data-cell="2.0" aria-hidden="true"></span>
+                </span>
+                <span class="italic text-[14px]" style="color: var(--ink-muted);">aileenk@andrew.cmu.edu</span>
+              </div>
+
+              <form id="contact-form" class="space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                    class="w-full px-3 py-1.5 text-[16px] rounded-sm bg-transparent focus:outline-none"
+                    style="border: 1px solid var(--hairline-strong); color: var(--ink);"
+                  />
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    placeholder="Your email"
+                    required
+                    class="w-full px-3 py-1.5 text-[16px] rounded-sm bg-transparent focus:outline-none"
+                    style="border: 1px solid var(--hairline-strong); color: var(--ink);"
+                  />
+                </div>
+
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  placeholder="Subject"
+                  required
+                  class="w-full px-3 py-1.5 text-[16px] rounded-sm bg-transparent focus:outline-none"
+                  style="border: 1px solid var(--hairline-strong); color: var(--ink);"
+                />
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="3"
+                  placeholder="Write a message..."
+                  required
+                  class="w-full px-3 py-1.5 text-[16px] rounded-sm bg-transparent focus:outline-none resize-none"
+                  style="border: 1px solid var(--hairline-strong); color: var(--ink);"
+                ></textarea>
+
+                <button type="submit" class="blush-tape-strip w-full text-center text-[16px] cursor-pointer">
+                  Send Message ۶ৎ
+                </button>
+              </form>
+            </div>
+
+          <footer class="pt-4 flex flex-wrap items-center justify-between gap-2 text-[15px]" style="border-top: 1px solid var(--hairline); color: var(--ink-muted);">
+            <span>© 2026 Aileen Kim</span>
+            <span id="live-clock" class="italic">Pittsburgh · EST</span>
+          </footer>
         </div>
       </div>
-
-      <!-- Quiet Editorial Colophon -->
-      <footer class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-[16px]" style="color: var(--ink-muted);">
-        <span>Aileen Kim · <span id="live-clock" class="italic">--:-- EST</span></span>
-        <button type="button" onclick="copyEmailToClipboard()" class="nav-link" style="color: var(--ink);">
-          aileenkim@example.com
-        </button>
-      </footer>
     </section>
 
   </main>
@@ -1044,7 +1264,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="dossier-title"
-      class="dossier-panel absolute top-0 right-0 h-full w-full max-w-[520px] translate-x-full overflow-y-auto p-7 sm:p-10 flex flex-col justify-between"
+      class="dossier-panel absolute top-0 right-0 h-full w-full max-w-[500px] translate-x-full overflow-y-auto p-7 sm:p-10 flex flex-col justify-between"
     >
       <div class="space-y-6">
         <div class="flex items-center justify-between pb-4" style="border-bottom: 1px solid var(--hairline);">
@@ -1072,12 +1292,15 @@
         </div>
       </div>
 
-      <div class="pt-6 mt-10 flex items-center gap-3" style="border-top: 1px solid var(--hairline);">
-        <a id="dossier-github" href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn-editorial-solid flex-1 text-center py-2 text-[16px]">
+      <div id="dossier-actions" class="w-full pt-6 mt-10" style="border-top: 1px solid var(--hairline);">
+        <a
+          id="dossier-github"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-editorial-solid block w-full text-center py-2.5 text-[16px]"
+        >
           GitHub ↗
-        </a>
-        <a id="dossier-demo" href="#" class="btn-editorial flex-1 text-center py-2 text-[16px]">
-          Demo / Paper ↗
         </a>
       </div>
     </aside>
@@ -1089,7 +1312,7 @@
     role="status"
     aria-live="polite"
     class="fixed bottom-5 right-5 z-[70] px-4 py-2.5 rounded-full text-[15px] shadow-lg opacity-0 pointer-events-none translate-y-2 transition-all duration-300"
-    style="background-color: var(--ink); color: var(--bg);"
+    style="background-color: var(--ink); color: var(--page-bg);"
   ></div>
 
   <!-- ========================================================================
@@ -1097,69 +1320,77 @@
        ======================================================================== -->
   <script>
     /* ------------------------------------------------------------------------
-       1. PROJECT DOSSIER DATA
+       1. POPULATE SPIRAL NOTEBOOK WIRE RINGS
+       ------------------------------------------------------------------------ */
+    document.querySelectorAll('.spiral-spine').forEach(spine => {
+      const count = parseInt(spine.getAttribute('data-rings'), 10) || 18;
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += '<div class="spiral-ring"><span class="spiral-wire"></span></div>';
+      }
+      spine.innerHTML = html;
+    });
+
+    /* ------------------------------------------------------------------------
+       2. PROJECT DOSSIER DATA (SYNCED TO RESUME)
        ------------------------------------------------------------------------ */
     const PROJECTS = {
       uvbuddy: {
         title: 'UVBuddy',
         category: 'iOS & Consumer',
-        overview: 'An intuitive iOS companion that translates real-time UV index data into personalized sunscreen & reapplication guidance tailored to each user’s Fitzpatrick skin type.',
-        challenge: 'Standard weather apps display a raw UV number without actionable skincare context. The goal was to build a calm, consumer-grade Swift app that calculates safe exposure windows accurately in real time.',
-        architecture: 'Built natively in Swift with CoreLocation for low-battery geofenced coordinate updates and async URLSession calls to the OpenUV API, paired with an on-device skin-type classifier.',
-        stack: ['Swift', 'CoreLocation', 'OpenUV API', 'Xcode', 'iOS'],
+        overview: 'A Swift iOS app combining CoreLocation UV tracking with AI image analysis to predict Fitzpatrick skin types and recommend personalized SPF.',
+        challenge: 'Most weather apps only display a raw UV number without translating it into practical sun-protection advice. I wanted an accessible, intuitive experience tailored to each user’s skin type.',
+        architecture: 'Built in Swift and Xcode with CoreLocation for automatic UV fetching, AI-powered skin-type prediction, and an accessible onboarding flow designed with Apple SF Symbols and iterative user testing.',
+        stack: ['Swift', 'Xcode', 'CoreLocation', 'Git/GitHub', 'iOS'],
         outcomes: [
-          'Shortlisted among 7,000+ global entries in the 2024 Broadcom Foundation Coolest Project.',
-          'Sub-second UV fetch & localized SPF reapplication scheduling.'
+          'Shortlisted for the 2024 Broadcom Foundation “Coolest Project” out of 7,000+ global entries.',
+          'Designed an accessible onboarding flow and UI backed by iterative user testing.'
         ],
-        github: 'https://github.com/',
-        demoText: 'App Demo'
+        github: 'https://github.com/aileenk080/UVBuddy2.0',
       },
-      phishing: {
-        title: 'Multi-Agent RAG Phishing Detection',
+      cybersecurity: {
+        title: 'Multi-Agent LLM & RAG Framework',
         category: 'AI & Research',
-        overview: 'An undergraduate research pipeline combining Retrieval-Augmented Generation (RAG) with specialized multi-agent LLM roles to classify and explain sophisticated phishing attempts.',
-        challenge: 'Single-prompt LLM classifiers often miss subtle domain-spoofing cues. Coordinating retrieval with specialized verification agents measurably improves precision and explainability.',
-        architecture: 'Orchestrated Python agent workflows retrieving verified threat intelligence chunks, cross-checking URLs and urgency signals, and benchmarking against classical ML baselines.',
-        stack: ['Python', 'LLMs', 'RAG', 'Multi-Agent', 'Benchmarking'],
+        overview: 'Python data pipelines and a multi-agent LLM and RAG framework for cybersecurity, developed at UNLV’s Information and Intelligent Security Laboratory.',
+        challenge: 'Evaluating LLM-based detection systems rigorously requires strong baselines and careful analysis of dataset bias, interpretability, and accuracy.',
+        architecture: 'Architected Python data pipelines and a multi-agent LLM + RAG workflow optimized for GPU-based benchmarking, alongside replicated state-of-the-art detection baselines.',
+        stack: ['Python', 'LLMs', 'RAG', 'GPU Benchmarking', 'Cybersecurity'],
         outcomes: [
-          'Co-authored forthcoming undergraduate research paper at UNLV.',
-          'Higher recall and interpretable verdicts over zero-shot baselines.'
+          'Replicated state-of-the-art LLM detection baselines to evaluate dataset bias, interpretability, and accuracy.',
+          'Co-authoring a forthcoming paper detailing experimental methodology, baselines, and results.'
         ],
-        github: 'https://github.com/',
-        demoText: 'Paper Preprint'
+        github: '',
       },
       ner: {
         title: 'On-Device Named Entity Recognition',
         category: 'AI & Research',
-        overview: 'Lightweight structured information extraction pipelines designed for privacy-preserving, on-device execution and benchmarked across CoNLL-2003 and CrossNER.',
-        challenge: 'Extracting structured entities reliably on constrained hardware requires balancing compact model footprints with zero-shot domain generalization.',
-        architecture: 'Implemented declarative prompt optimization with DSPy alongside Hugging Face transformer evaluations inside reproducible Marimo notebooks.',
-        stack: ['Python', 'DSPy', 'Hugging Face', 'NLP', 'Marimo'],
+        overview: 'Python evaluation pipelines benchmarking on-device Named Entity Recognition (NER) and information extraction models across NLP datasets at CMU’s Language Technologies Institute.',
+        challenge: 'Deploying extraction models on hardware-constrained devices requires balancing accuracy, latency, and output reliability without sacrificing structured format adherence.',
+        architecture: 'Developed modular Python evaluation pipelines to measure F1 scores, latency, and format adherence, paired with error analysis and visualizations to diagnose failure modes.',
+        stack: ['Python', 'NLP', 'NER', 'On-Device ML', 'Error Analysis'],
         outcomes: [
-          'Systematic cross-domain evaluation across CoNLL-2003 and CrossNER.',
-          'Modular ablation framework for compact open-weight models.'
+          'Quantified accuracy, latency, and output reliability trade-offs for hardware-constrained deployments.',
+          'Built visualizations and error analysis workflows to guide model optimization.'
         ],
-        github: 'https://github.com/',
-        demoText: 'Notebook'
+        github: 'https://github.com/gsireesh/ondevice-information-extraction',
       },
-      systems: {
-        title: 'Digital Systems & Hardware Architecture',
-        category: 'Systems',
-        overview: 'Hands-on ECE systems engineering spanning pipelined digital datapaths, finite state machines, and low-level C memory & concurrency labs on Linux.',
-        challenge: 'Eliminating timing hazards, race conditions, and memory bottlenecks while keeping clean, verifiable hardware/software abstractions.',
-        architecture: 'Designed synthesizable SystemVerilog modules with automated testbenches alongside performance-profiled C systems code compiled and debugged on Linux.',
-        stack: ['SystemVerilog', 'C', 'Linux', 'Digital Logic'],
+      breakout: {
+        title: 'VGA Breakout on FPGA',
+        category: 'FPGA Systems',
+        overview: 'A real-time 800×600@60Hz VGA Breakout game synthesized in SystemVerilog on a Boolean Board FPGA using a 40 MHz clock, hierarchical datapaths, and FSMs.',
+        challenge: 'Rendering smooth 60Hz video without a frame buffer requires cycle-accurate VGA timing synchronization and clean separation between display logic and game-state updates.',
+        architecture: 'Engineered a custom VGA timing controller (HS, VS, blanking), a frameless combinational RGB pixel renderer, and hardware threads for ball physics, paddle control, brick collisions, and 7-segment life tracking.',
+        stack: ['SystemVerilog', 'Vivado', 'Boolean Board FPGA', 'VGA', 'FSMs'],
         outcomes: [
-          'Verified cycle-accurate pipelined datapaths with comprehensive testbenches.',
-          'Built deep low-level fluency bridging silicon to consumer software.'
+          'Synthesized and deployed a complete 800×600@60Hz Breakout game on FPGA hardware.',
+          'Verified timing and game logic through modular testbenches and waveform simulation.'
         ],
-        github: 'https://github.com/',
-        demoText: 'Writeup'
+        github: '',
       }
     };
 
     /* ------------------------------------------------------------------------
-       2. TOAST & CLIPBOARD (iframe-safe execCommand)
+       3. TOAST & CLIPBOARD (iframe-safe execCommand)
        ------------------------------------------------------------------------ */
     let toastTimer;
     function showToast(msg) {
@@ -1173,44 +1404,46 @@
       }, 2600);
     }
 
-    function copyEmailToClipboard() {
-      const email = 'aileenkim@example.com';
-      const el = document.createElement('textarea');
-      el.value = email;
-      el.style.position = 'fixed';
-      el.style.opacity = '0';
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied aileenkim@example.com ۶ৎ');
-      } catch (e) {
-        showToast('aileenkim@example.com');
-      }
-      document.body.removeChild(el);
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'aileenk@andrew.cmu.edu';
+        const el = document.createElement('textarea');
+        el.value = email;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied aileenk@andrew.cmu.edu ۶ৎ');
+        } catch (e) {
+          showToast('aileenk@andrew.cmu.edu');
+        }
+        document.body.removeChild(el);
+      });
     }
-    document.getElementById('copy-email-btn').addEventListener('click', copyEmailToClipboard);
 
     /* ------------------------------------------------------------------------
-       3. CREAM / NOIR THEME TOGGLE
+       4. CREAM / NOIR THEME TOGGLE
        ------------------------------------------------------------------------ */
     const themeToggle = document.getElementById('theme-toggle');
     function applyTheme(theme) {
       document.body.setAttribute('data-theme', theme);
       themeToggle.textContent = theme === 'noir' ? 'Cream' : 'Noir';
-      try { localStorage.setItem('aileen-ed-theme', theme); } catch (e) {}
+      try { localStorage.setItem('aileen-notebook-theme', theme); } catch (e) {}
     }
     themeToggle.addEventListener('click', () => {
       const next = document.body.getAttribute('data-theme') === 'noir' ? 'cream' : 'noir';
       applyTheme(next);
     });
     try {
-      const saved = localStorage.getItem('aileen-ed-theme');
+      const saved = localStorage.getItem('aileen-notebook-theme');
       if (saved === 'noir' || saved === 'cream') applyTheme(saved);
     } catch (e) {}
 
     /* ------------------------------------------------------------------------
-       4. POLAROID 3D FLIP INTERACTION
+       5. POLAROID 3D FLIP INTERACTION
        ------------------------------------------------------------------------ */
     document.querySelectorAll('.polaroid-wrap').forEach(card => {
       const flip = () => card.classList.toggle('is-flipped');
@@ -1224,18 +1457,18 @@
     });
 
     /* ------------------------------------------------------------------------
-       5. ARCHIVE FILTER & SLIDE-OVER DOSSIER
+       6. PROJECT FILTER & SLIDE-OVER DOSSIER DRAWER
        ------------------------------------------------------------------------ */
     const filterLinks = document.querySelectorAll('[data-filter]');
-    const archiveRows = document.querySelectorAll('.archive-row');
+    const projectClippings = document.querySelectorAll('.project-clipping');
 
     filterLinks.forEach(btn => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-filter');
         filterLinks.forEach(b => b.classList.toggle('active', b === btn));
-        archiveRows.forEach(row => {
-          const match = cat === 'all' || row.getAttribute('data-category') === cat;
-          row.classList.toggle('hidden', !match);
+        projectClippings.forEach(card => {
+          const match = cat === 'all' || card.getAttribute('data-category') === cat;
+          card.classList.toggle('hidden', !match);
         });
       });
     });
@@ -1256,14 +1489,14 @@
         .map(t => `<span class="tag-pill">${t}</span>`).join('');
       document.getElementById('dossier-outcomes').innerHTML = p.outcomes
         .map(o => `<li>✦ ${o}</li>`).join('');
-      document.getElementById('dossier-github').href = p.github;
-
-      const demo = document.getElementById('dossier-demo');
-      demo.textContent = `${p.demoText} ↗`;
-      demo.onclick = (e) => {
-        e.preventDefault();
-        showToast(`Link your ${p.title} ${p.demoText.toLowerCase()} URL here`);
-      };
+      const actions = document.getElementById('dossier-actions');
+      const githubBtn = document.getElementById('dossier-github');
+      if (p.github) {
+        githubBtn.href = p.github;
+        actions.classList.remove('hidden');
+      } else {
+        actions.classList.add('hidden');
+      }
 
       dossierWrapper.classList.remove('hidden');
       dossierWrapper.setAttribute('aria-hidden', 'false');
@@ -1284,10 +1517,10 @@
       }, 320);
     }
 
-    archiveRows.forEach(row => {
-      const id = row.getAttribute('data-project-id');
-      row.addEventListener('click', () => openDossier(id));
-      row.addEventListener('keydown', (e) => {
+    projectClippings.forEach(card => {
+      const id = card.getAttribute('data-project-id');
+      card.addEventListener('click', () => openDossier(id));
+      card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           openDossier(id);
@@ -1302,46 +1535,7 @@
     });
 
     /* ------------------------------------------------------------------------
-       6. PHOTOBOOTH CONTROLS (NOIR/CREAM PAPER, FILM FILTERS, SHUTTER FLASH)
-       ------------------------------------------------------------------------ */
-    const boothStrip = document.getElementById('booth-strip');
-    const boothFrames = document.getElementById('booth-frames');
-    const boothFlash = document.getElementById('booth-flash');
-    const paperLabel = document.getElementById('booth-paper-label');
-    const filterLabel = document.getElementById('booth-filter-label');
-
-    document.getElementById('booth-paper-btn').addEventListener('click', () => {
-      const next = boothStrip.getAttribute('data-paper') === 'noir' ? 'cream' : 'noir';
-      boothStrip.setAttribute('data-paper', next);
-      paperLabel.textContent = next === 'noir' ? 'Noir' : 'Cream';
-    });
-
-    const BOOTH_FILTERS = [
-      { cls: 'booth-filter-warm', name: 'Warm' },
-      { cls: 'booth-filter-bw', name: 'Noir B&W' },
-      { cls: 'booth-filter-sepia', name: 'Sepia' },
-      { cls: 'booth-filter-blush', name: 'Blush' }
-    ];
-    let filterIdx = 0;
-
-    document.getElementById('booth-filter-btn').addEventListener('click', () => {
-      boothFrames.classList.remove(BOOTH_FILTERS[filterIdx].cls);
-      filterIdx = (filterIdx + 1) % BOOTH_FILTERS.length;
-      boothFrames.classList.add(BOOTH_FILTERS[filterIdx].cls);
-      filterLabel.textContent = BOOTH_FILTERS[filterIdx].name;
-    });
-
-    document.getElementById('booth-flash-btn').addEventListener('click', () => {
-      boothFlash.classList.remove('is-flashing');
-      boothStrip.classList.remove('is-developing');
-      void boothFlash.offsetWidth;
-      boothFlash.classList.add('is-flashing');
-      boothStrip.classList.add('is-developing');
-      showToast('Developing fresh strip ✦');
-    });
-
-    /* ------------------------------------------------------------------------
-       7. BACKGROUND TABS, MINI VINYL & RIBBON GUESTBOOK
+       7. EXPERIENCE TABS, SPINNING VINYL & RIBBON GUESTBOOK
        ------------------------------------------------------------------------ */
     const bgTabs = document.querySelectorAll('.bg-tab');
     const bgPanels = document.querySelectorAll('.bg-panel');
@@ -1353,49 +1547,24 @@
       });
     });
 
-    const vinylBtn = document.getElementById('vinyl-btn');
-    const vinylStatus = document.getElementById('vinyl-status');
-    let vinylSpinning = false;
-    vinylBtn.addEventListener('click', () => {
-      vinylSpinning = !vinylSpinning;
-      vinylBtn.classList.toggle('vinyl-spinning', vinylSpinning);
-      vinylStatus.textContent = vinylSpinning ? 'now spinning ✦' : 'click vinyl to spin';
-    });
 
-    const ribbonBtn = document.getElementById('ribbon-btn');
-    const ribbonCountEl = document.getElementById('ribbon-count');
-    let ribbonCount = 24;
-    try {
-      const savedRibbons = parseInt(localStorage.getItem('aileen-ribbons'), 10);
-      if (!isNaN(savedRibbons)) ribbonCount = savedRibbons;
-    } catch (e) {}
-    ribbonCountEl.textContent = ribbonCount;
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
 
-    ribbonBtn.addEventListener('click', (e) => {
-      ribbonCount += 1;
-      ribbonCountEl.textContent = ribbonCount;
-      try { localStorage.setItem('aileen-ribbons', String(ribbonCount)); } catch (err) {}
+        const body = `From: ${name} (${email})\n\n${message}`;
+        const mailto = `mailto:aileenk@andrew.cmu.edu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-      const rect = ribbonBtn.getBoundingClientRect();
-      const ox = e.clientX || rect.left + rect.width / 2;
-      const oy = e.clientY || rect.top + rect.height / 2;
-      const glyphs = ['۶ৎ', '✦', '✧', '⋆'];
-
-      for (let i = 0; i < 7; i++) {
-        const span = document.createElement('span');
-        span.className = 'ribbon-particle';
-        span.textContent = glyphs[i % glyphs.length];
-        span.style.left = `${ox}px`;
-        span.style.top = `${oy}px`;
-        const angle = (Math.PI * 2 * i) / 7 + (Math.random() - 0.5) * 0.4;
-        const dist = 34 + Math.random() * 40;
-        span.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        span.style.setProperty('--dy', `${Math.sin(angle) * dist - 18}px`);
-        span.style.setProperty('--rot', `${(Math.random() - 0.5) * 80}deg`);
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 920);
-      }
-    });
+        window.location.href = mailto;
+        showToast('Opening your email app ۶ৎ');
+        contactForm.reset();
+      });
+    }
 
     /* ------------------------------------------------------------------------
        8. LIVE PITTSBURGH CLOCK & SCROLL REVEAL
@@ -1428,6 +1597,115 @@
     } else {
       reveals.forEach(r => r.classList.add('visible'));
     }
+
+    /* ------------------------------------------------------------------------
+       9. CROSS-STITCH EMBROIDERY SVG RENDERER
+       ------------------------------------------------------------------------ */
+    const STITCH_PATTERNS = {
+      bow: [
+        '...####.......####...',
+        '..#....#.....#....#..',
+        '.#......#...#......#.',
+        '.#.......###.......#.',
+        '.#......#####......#.',
+        '..#....##...##....#..',
+        '...####..###..####...',
+        '........#...#........',
+        '.......#.....#.......',
+        '......#.......#......',
+        '.....#.........#.....',
+        '....#...........#....',
+        '..##.............##..',
+        '.#.................#.'
+      ],
+      butterfly: [
+        '.##...........##.',
+        '.####.......####.',
+        '.#####.....#####.',
+        '.######...######.',
+        '..######.######..',
+        '...#####.#####...',
+        '.....#######.....',
+        '...#####.#####...',
+        '..#####...#####..',
+        '..####.....####..',
+        '...##.......##...'
+      ],
+      star: [
+        '......#......',
+        '.....###.....',
+        '.....###.....',
+        '....#####....',
+        '#############',
+        '.###########.',
+        '..#########..',
+        '...#######...',
+        '..#########..',
+        '..####.####..',
+        '.##.......##.',
+        '.#.........#.'
+      ],
+      music: [
+        '....#########',
+        '....#########',
+        '....##.....##',
+        '....#########',
+        '....#########',
+        '....##.....##',
+        '....##.....##',
+        '....##.....##',
+        '..####...####',
+        '.#####..#####',
+        '.#####..#####',
+        '..####...####'
+      ],
+      heart: [
+        '..###...###..',
+        '.#####.#####.',
+        '##...###...##',
+        '##....#....##',
+        '##.........##',
+        '.##.......##.',
+        '..##.....##..',
+        '...##...##...',
+        '....##.##....',
+        '.....###.....',
+        '......#......'
+      ]
+    };
+
+    function renderStitchMotifs() {
+      document.querySelectorAll('[data-stitch]').forEach(el => {
+        const key = el.getAttribute('data-stitch');
+        const grid = STITCH_PATTERNS[key];
+        if (!grid) return;
+
+        const cell = parseFloat(el.getAttribute('data-cell')) || 4;
+        const rows = grid.length;
+        const cols = grid[0].length;
+        const pad = cell * 0.2;
+        const dParts = [];
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (grid[r][c] === '#') {
+              const x1 = (c * cell + pad).toFixed(2);
+              const y1 = (r * cell + pad).toFixed(2);
+              const x2 = ((c + 1) * cell - pad).toFixed(2);
+              const y2 = ((r + 1) * cell - pad).toFixed(2);
+              dParts.push(`M${x1} ${y1}L${x2} ${y2}M${x2} ${y1}L${x1} ${y2}`);
+            }
+          }
+        }
+
+        const w = (cols * cell).toFixed(1);
+        const h = (rows * cell).toFixed(1);
+        const strokeW = Math.max(0.75, cell * 0.24).toFixed(2);
+
+        el.innerHTML = `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${dParts.join('')}" stroke="currentColor" stroke-width="${strokeW}" stroke-linecap="round"/></svg>`;
+      });
+    }
+    renderStitchMotifs();
   </script>
 </body>
 </html>
