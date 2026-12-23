@@ -5,14 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aileen Kim — Portfolio</title>
 
-  <!-- Minimal Inline SVG Sparkle Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff7ec'/%3E%3Cpath d='M32 12C33.6 24 40 30.4 52 32C40 33.6 33.6 40 32 52C30.4 40 24 33.6 12 32C24 30.4 30.4 24 32 12Z' fill='%23442f2a'/%3E%3C/svg%3E"
   />
 
-  <!-- Google Fonts: Ballet (Cursive Display) + Instrument Serif (Primary Writing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -20,7 +18,6 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -53,7 +50,6 @@
       --font-script: 'Ballet', cursive;
     }
 
-    /* Noir Scrapbook Desk Mode */
     [data-theme="noir"] {
       --desk-bg: #070d0d;
       --desk-grid: rgba(245, 203, 215, 0.08);
@@ -76,7 +72,6 @@
 
     body {
       background-color: var(--desk-bg);
-      /* Subtle vintage graph-paper / lace desk mat backdrop */
       background-image:
         linear-gradient(to right, var(--desk-grid) 1px, transparent 1px),
         linear-gradient(to bottom, var(--desk-grid) 1px, transparent 1px);
@@ -108,7 +103,6 @@
       line-height: 1.1;
     }
 
-    /* Bracketed Typewriter-Style Labels in Instrument Serif */
     .bracket-label {
       font-family: var(--font-serif);
       font-size: 15px;
@@ -125,9 +119,6 @@
       color: var(--ink-muted);
     }
 
-    /* ==========================================================================
-       FLOATING INDEX NAVIGATION BAR
-       ========================================================================== */
     .desk-nav {
       background-color: rgba(255, 247, 236, 0.88);
       backdrop-filter: blur(10px);
@@ -139,9 +130,6 @@
       background-color: rgba(7, 13, 13, 0.88);
     }
 
-    /* ==========================================================================
-       OPEN TWO-PAGE SPIRAL NOTEBOOK SPREAD
-       ========================================================================== */
     .notebook-spread {
       position: relative;
       display: grid;
@@ -199,7 +187,6 @@
       }
     }
 
-    /* Realistic Center Spiral Binding Rings (Desktop) */
     .spiral-spine {
       display: none;
     }
@@ -249,7 +236,6 @@
       box-shadow: 0 2px 3px rgba(7, 13, 13, 0.28);
     }
 
-    /* Physical Side Index Tabs on the Right Edge of the Notebook */
     .page-tab-badge {
       position: absolute;
       top: 28px;
@@ -273,9 +259,6 @@
       }
     }
 
-    /* ==========================================================================
-       SCRAPBOOK COLLAGE ELEMENTS (BINDER CLIP, PAPERCLIP, STAMP, TAPE)
-       ========================================================================== */
     .resume-clip-card {
       position: relative;
       display: inline-block;
@@ -391,7 +374,7 @@
     }
 
     /* ==========================================================================
-       INTERACTIVE POLAROIDS (CLICK TO 3D FLIP)
+       INTERACTIVE POLAROIDS
        ========================================================================== */
     .polaroid-wrap {
       perspective: 1200px;
@@ -546,7 +529,6 @@
       opacity: 0.7;
     }
 
-    /* Slide-over Dossier Drawer */
     .dossier-backdrop {
       background-color: rgba(7, 13, 13, 0.45);
       backdrop-filter: blur(5px);
@@ -609,9 +591,6 @@
     </div>
   </header>
 
-  <!-- ========================================================================
-       NOTEBOOK SPREADS RESTING ON THE DESK
-       ======================================================================== -->
   <main class="max-w-[1040px] mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-16 sm:space-y-20">
 
     <!-- ======================================================================
@@ -622,7 +601,6 @@
         <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
         <span class="page-tab-badge">01 · Cover</span>
 
-        <!-- LEFT PAGE -->
         <div class="notebook-page notebook-page-left flex flex-col justify-between gap-8">
           <div class="flex items-start justify-between gap-4">
             <a
@@ -668,8 +646,7 @@
             </div>
           </div>
         </div>
-
-        <!-- RIGHT PAGE -->
+        
         <div class="notebook-page notebook-page-right flex flex-col justify-between gap-8">
           <div class="flex items-center justify-between pt-1">
             <p class="bracket-label text-[13px] opacity-70">[ PIT &amp; LAS ]</p>
@@ -745,7 +722,6 @@
               ></span>
             </div>
 
-            <!-- Category Filter Links -->
             <div class="flex flex-wrap items-center gap-4 text-[15px] pb-4 mb-6" style="border-bottom: 1px solid var(--hairline);" role="tablist">
               <button type="button" class="filter-link active" data-filter="all">All</button>
               <button type="button" class="filter-link" data-filter="ios">iOS &amp; Consumer</button>
@@ -753,7 +729,6 @@
               <button type="button" class="filter-link" data-filter="systems">Systems</button>
             </div>
 
-            <!-- Project Clippings (Left Page) -->
             <div class="space-y-5">
               <!-- Project 01: UVBuddy -->
               <article
@@ -888,7 +863,6 @@
         <div class="spiral-spine" data-rings="18" aria-hidden="true"></div>
         <span class="page-tab-badge">03 · Snapshots</span>
 
-        <!-- LEFT PAGE: Personal Bio -->
         <div class="notebook-page notebook-page-left flex flex-col justify-between gap-8">
           <div class="space-y-4">
             <p class="bracket-label text-[13px] opacity-75">[ 02 / OFF THE CLOCK ]</p>
@@ -912,7 +886,6 @@
           </div>
         </div>
 
-        <!-- RIGHT PAGE: Two Interactive Taped Landscape Polaroids -->
         <div class="notebook-page notebook-page-right flex flex-col items-center justify-center gap-6 relative">
           <span
             class="stitch-motif stitch-motif-blush absolute top-7 right-8"
@@ -923,7 +896,7 @@
           ></span>
 
           <div class="flex flex-col items-center justify-center gap-7 py-2 w-full">
-            <!-- Polaroid A: Dorm Photo Wall -->
+            <!-- Polaroid 1 -->
             <div
               class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:-translate-x-3"
               style="transform: rotate(-2.5deg);"
@@ -953,7 +926,7 @@
               </div>
             </div>
 
-            <!-- Polaroid B: New York City -->
+            <!-- Polaroid 2 -->
             <div
               class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:translate-x-3"
               style="transform: rotate(2.5deg);"
@@ -1133,7 +1106,6 @@
               </h2>
             </div>
 
-            <!-- Spotify Playlist Embed -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2.5">
@@ -1216,7 +1188,6 @@
             </div>
           </div>
 
-          <!-- Quiet Notebook Colophon -->
           <footer class="pt-4 flex flex-wrap items-center justify-between gap-2 text-[15px]" style="border-top: 1px solid var(--hairline); color: var(--ink-muted);">
             <span>© 2026 Aileen Kim</span>
             <span id="live-clock" class="italic">Pittsburgh · EST</span>
@@ -1363,7 +1334,7 @@
     };
 
     /* ------------------------------------------------------------------------
-       3. TOAST & CLIPBOARD (iframe-safe execCommand)
+       3. TOAST & CLIPBOARD
        ------------------------------------------------------------------------ */
     let toastTimer;
     function showToast(msg) {
