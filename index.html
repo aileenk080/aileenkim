@@ -432,8 +432,9 @@
       padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      text-align: left;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
       background-color: #fff7ec;
       background-image: linear-gradient(transparent 95%, rgba(68, 47, 42, 0.09) 95%);
       background-size: 100% 24px;
@@ -679,7 +680,7 @@
             <span
               class="stitch-motif stitch-motif-blush mt-1"
               data-stitch="bow"
-              data-cell="3.8"
+              data-cell="5.5"
               style="transform: rotate(6deg);"
               aria-hidden="true"
             ></span>
@@ -701,7 +702,7 @@
 
             <div class="postage-stamp -mt-8 sm:-mt-10 ml-0 sm:ml-1" aria-hidden="true">
               <div class="postage-stamp-inner">
-                <span class="stitch-motif" data-stitch="butterfly" data-cell="2.1" style="color: #f5cbd7; opacity: 0.95;"></span>
+                <span class="stitch-motif" data-stitch="butterfly" data-cell="2.7" style="color: #f5cbd7; opacity: 0.95;"></span>
               </div>
               <span class="text-[10px] tracking-[0.18em] uppercase leading-none pt-1">PIT &amp; LAS</span>
             </div>
@@ -715,7 +716,7 @@
             <span
               class="stitch-motif stitch-motif-blush"
               data-stitch="star"
-              data-cell="3.4"
+              data-cell="5.4"
               style="transform: rotate(-10deg);"
               aria-hidden="true"
             ></span>
@@ -778,7 +779,7 @@
               <span
                 class="stitch-motif mt-2"
                 data-stitch="butterfly"
-                data-cell="3.0"
+                data-cell="5.0"
                 style="transform: rotate(10deg);"
                 aria-hidden="true"
               ></span>
@@ -932,14 +933,14 @@
           <div class="space-y-4">
             <p class="bracket-label text-[13px] opacity-75">[ 02 / OFF THE CLOCK ]</p>
             <h2 id="snapshots-heading" class="flex flex-wrap items-baseline gap-x-2.5">
-              <span class="font-serif-ed text-4xl">Warmth, clarity &amp;</span>
-              <span class="font-ballet text-[52px] leading-none">craft</span>
+              <span class="font-serif-ed text-4xl">Behind the</span>
+              <span class="font-ballet text-[52px] leading-none">Scenes</span>
             </h2>
             <p class="text-[18px]" style="color: var(--ink-muted);">
               I’m an Electrical &amp; Computer Engineering student at Carnegie Mellon University building consumer apps, applied AI pipelines, and digital hardware systems.
             </p>
             <p class="text-[18px]" style="color: var(--ink-muted);">
-              Outside of technical work, I love taking photos—of nature, my friends, myself, and people in general—eating really good food, searching for the best local coffee, and always having music playing.
+              Outside of technical work, I love taking photos of nature, my friends, myself, and people in general, eating really good food, searching for the best local coffee, and listening to music.
             </p>
           </div>
 
@@ -956,16 +957,16 @@
           <span
             class="stitch-motif stitch-motif-blush absolute top-7 right-8"
             data-stitch="star"
-            data-cell="3.4"
+            data-cell="5.4"
             style="transform: rotate(12deg);"
             aria-hidden="true"
           ></span>
 
-          <div class="flex flex-wrap items-center justify-center gap-6 py-4">
+          <div class="flex flex-col items-center justify-center gap-7 py-2 w-full">
             <!-- Polaroid A: Coffee -->
             <div
-              class="polaroid-wrap w-[166px] sm:w-[182px] h-[206px] sm:h-[226px]"
-              style="transform: rotate(-4deg);"
+              class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:-translate-x-3"
+              style="transform: rotate(-2.5deg);"
               tabindex="0"
               role="button"
               aria-label="Flip Polaroid: chasing good coffee"
@@ -974,19 +975,18 @@
               <div class="polaroid-inner">
                 <div class="polaroid-face">
                   <img
-                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=420&q=80"
+                    src="images/IMG_0668.JPG"
                     alt="Coffee cup at a cafe"
-                    class="polaroid-photo object-center"
+                    class="polaroid-photo object-[50%_75%]"
                     onerror="this.onerror=null;this.src='https://placehold.co/360x360/f5cbd7/442f2a?text=coffee';"
                   />
                   <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
-                    chasing good coffee
+                    memories
                   </p>
                 </div>
                 <div class="polaroid-face polaroid-back">
-                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">cafe log</span>
-                  <p class="font-serif-ed italic text-[16px] leading-snug" style="color: #442f2a;">
-                    “always hunting for the next great iced latte or quiet neighborhood cafe.”
+                  <p class="font-serif-ed italic text-[16px] leading-snug text-center" style="color: #442f2a;">
+                    “a collection of my favorite prints, photobooth strips, and random postcards”
                   </p>
                   <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
                 </div>
@@ -995,8 +995,8 @@
 
             <!-- Polaroid B: Good Food -->
             <div
-              class="polaroid-wrap w-[166px] sm:w-[182px] h-[206px] sm:h-[226px]"
-              style="transform: rotate(3.5deg);"
+              class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:translate-x-3"
+              style="transform: rotate(2.5deg);"
               tabindex="0"
               role="button"
               aria-label="Flip Polaroid: good food and company"
@@ -1005,19 +1005,18 @@
               <div class="polaroid-inner">
                 <div class="polaroid-face">
                   <img
-                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=420&q=80"
+                    src="images/IMG_5439.JPG"
                     alt="Table spread of good food"
-                    class="polaroid-photo object-center"
+                    class="polaroid-photo object-[25%_50%]"
                     onerror="this.onerror=null;this.src='https://placehold.co/360x360/442f2a/fff7ec?text=good+food';"
                   />
                   <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
-                    good food &amp; friends
+                    new york city
                   </p>
                 </div>
                 <div class="polaroid-face polaroid-back">
-                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">table notes</span>
-                  <p class="font-serif-ed italic text-[16px] leading-snug" style="color: #442f2a;">
-                    “best days always end with a full table, great food, and friends.”
+                  <p class="font-serif-ed italic text-[16px] leading-snug text-center" style="color: #442f2a;">
+                    “my favorite view”
                   </p>
                   <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
                 </div>
