@@ -517,48 +517,8 @@
     }
 
     /* ==========================================================================
-       SPINNING MINI VINYL + RIBBON BURST + CROSS-STITCH MOTIFS
+       CROSS-STITCH MOTIFS
        ========================================================================== */
-    .vinyl-disc {
-      width: 54px;
-      height: 54px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at center, var(--blush) 0 10px, var(--grey-brown) 10px 12px, #070d0d 12px 100%);
-      border: 1px solid var(--hairline-strong);
-      position: relative;
-      flex-shrink: 0;
-      cursor: pointer;
-      box-shadow: 0 6px 14px rgba(7, 13, 13, 0.22);
-    }
-    .vinyl-disc::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background-color: #fff7ec;
-      transform: translate(-50%, -50%);
-    }
-    .vinyl-spinning { animation: spin-vinyl 4s linear infinite; }
-    @keyframes spin-vinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .ribbon-particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 80;
-      font-size: 16px;
-      color: var(--blush);
-      text-shadow: 0 1px 2px rgba(68, 47, 42, 0.35);
-      animation: ribbon-float 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes ribbon-float {
-      0% { transform: translate(0, 0) scale(0.7) rotate(0deg); opacity: 1; }
-      100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); opacity: 0; }
-    }
-
     .stitch-motif {
       display: inline-flex;
       align-items: center;
@@ -952,7 +912,7 @@
           </div>
         </div>
 
-        <!-- RIGHT PAGE: Two Interactive Taped Polaroids -->
+        <!-- RIGHT PAGE: Two Interactive Taped Landscape Polaroids -->
         <div class="notebook-page notebook-page-right flex flex-col items-center justify-center gap-6 relative">
           <span
             class="stitch-motif stitch-motif-blush absolute top-7 right-8"
@@ -963,22 +923,22 @@
           ></span>
 
           <div class="flex flex-col items-center justify-center gap-7 py-2 w-full">
-            <!-- Polaroid A: Coffee -->
+            <!-- Polaroid A: Dorm Photo Wall -->
             <div
               class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:-translate-x-3"
               style="transform: rotate(-2.5deg);"
               tabindex="0"
               role="button"
-              aria-label="Flip Polaroid: chasing good coffee"
+              aria-label="Flip Polaroid: memories"
             >
-              <div class="blush-tape" style="width: 52px; height: 16px; top: -8px;"></div>
+              <div class="blush-tape" style="width: 58px; height: 16px; top: -8px;"></div>
               <div class="polaroid-inner">
                 <div class="polaroid-face">
                   <img
                     src="images/IMG_0668.JPG"
-                    alt="Coffee cup at a cafe"
+                    alt="Dorm room photo wall with prints, photobooth strips, and postcards"
                     class="polaroid-photo object-[50%_75%]"
-                    onerror="this.onerror=null;this.src='https://placehold.co/360x360/f5cbd7/442f2a?text=coffee';"
+                    onerror="this.onerror=null;this.src='https://placehold.co/480x320/f5cbd7/442f2a?text=memories';"
                   />
                   <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
                     memories
@@ -988,27 +948,27 @@
                   <p class="font-serif-ed italic text-[16px] leading-snug text-center" style="color: #442f2a;">
                     “a collection of my favorite prints, photobooth strips, and random postcards”
                   </p>
-                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
+                  <span class="micro-label text-[10px] absolute bottom-3 left-4" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
                 </div>
               </div>
             </div>
 
-            <!-- Polaroid B: Good Food -->
+            <!-- Polaroid B: New York City -->
             <div
               class="polaroid-wrap w-[244px] sm:w-[272px] h-[192px] sm:h-[210px] sm:translate-x-3"
               style="transform: rotate(2.5deg);"
               tabindex="0"
               role="button"
-              aria-label="Flip Polaroid: good food and company"
+              aria-label="Flip Polaroid: new york city"
             >
-              <div class="blush-tape" style="width: 52px; height: 16px; top: -8px; transform: translateX(-50%) rotate(3deg);"></div>
+              <div class="blush-tape" style="width: 58px; height: 16px; top: -8px; transform: translateX(-50%) rotate(3deg);"></div>
               <div class="polaroid-inner">
                 <div class="polaroid-face">
                   <img
                     src="images/IMG_5439.JPG"
-                    alt="Table spread of good food"
+                    alt="New York City skyline view"
                     class="polaroid-photo object-[25%_50%]"
-                    onerror="this.onerror=null;this.src='https://placehold.co/360x360/442f2a/fff7ec?text=good+food';"
+                    onerror="this.onerror=null;this.src='https://placehold.co/480x320/442f2a/fff7ec?text=new+york+city';"
                   />
                   <p class="font-serif-ed italic text-[15px] text-center mt-2 leading-none shrink-0" style="color: #442f2a;">
                     new york city
@@ -1018,7 +978,7 @@
                   <p class="font-serif-ed italic text-[16px] leading-snug text-center" style="color: #442f2a;">
                     “my favorite view”
                   </p>
-                  <span class="micro-label text-[10px]" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
+                  <span class="micro-label text-[10px] absolute bottom-3 left-4" style="color: rgba(68,47,42,0.55);">۶ৎ</span>
                 </div>
               </div>
             </div>
@@ -1162,7 +1122,7 @@
           </p>
         </div>
 
-        <!-- RIGHT PAGE: Currently in Rotation -->
+        <!-- RIGHT PAGE: Currently in Rotation + Contact Form -->
         <div class="notebook-page notebook-page-right flex flex-col justify-between gap-7">
           <div class="space-y-6">
             <div>
@@ -1173,6 +1133,7 @@
               </h2>
             </div>
 
+            <!-- Spotify Playlist Embed -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-baseline gap-2.5">
@@ -1182,9 +1143,20 @@
                 <span class="stitch-motif" data-stitch="music" data-cell="2.4" aria-hidden="true"></span>
               </div>
               <div class="rounded-sm overflow-hidden" style="border: 1px dashed var(--hairline-strong);">
-                <iframe data-testid="embed-iframe" style="border-radius:12px; display:block;" src="https://open.spotify.com/embed/playlist/7lmOvG2gX8KhosLtx3uuRM?utm_source=generator&si=e73733669a09467b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <iframe
+                  data-testid="embed-iframe"
+                  style="border-radius:12px; display:block;"
+                  src="https://open.spotify.com/embed/playlist/7lmOvG2gX8KhosLtx3uuRM?utm_source=generator&si=e73733669a09467b"
+                  width="100%"
+                  height="152"
+                  frameborder="0"
+                  allowfullscreen=""
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
               </div>
             </div>
+
             <!-- Contact Me Form -->
             <div class="space-y-2.5">
               <div class="flex items-center justify-between">
@@ -1242,7 +1214,9 @@
                 </button>
               </form>
             </div>
+          </div>
 
+          <!-- Quiet Notebook Colophon -->
           <footer class="pt-4 flex flex-wrap items-center justify-between gap-2 text-[15px]" style="border-top: 1px solid var(--hairline); color: var(--ink-muted);">
             <span>© 2026 Aileen Kim</span>
             <span id="live-clock" class="italic">Pittsburgh · EST</span>
@@ -1345,7 +1319,7 @@
           'Shortlisted for the 2024 Broadcom Foundation “Coolest Project” out of 7,000+ global entries.',
           'Designed an accessible onboarding flow and UI backed by iterative user testing.'
         ],
-        github: 'https://github.com/aileenk080/UVBuddy2.0',
+        github: 'https://github.com/aileenk080/UVBuddy2.0'
       },
       cybersecurity: {
         title: 'Multi-Agent LLM & RAG Framework',
@@ -1358,7 +1332,7 @@
           'Replicated state-of-the-art LLM detection baselines to evaluate dataset bias, interpretability, and accuracy.',
           'Co-authoring a forthcoming paper detailing experimental methodology, baselines, and results.'
         ],
-        github: '',
+        github: ''
       },
       ner: {
         title: 'On-Device Named Entity Recognition',
@@ -1371,7 +1345,7 @@
           'Quantified accuracy, latency, and output reliability trade-offs for hardware-constrained deployments.',
           'Built visualizations and error analysis workflows to guide model optimization.'
         ],
-        github: 'https://github.com/gsireesh/ondevice-information-extraction',
+        github: 'https://github.com/gsireesh/ondevice-information-extraction'
       },
       breakout: {
         title: 'VGA Breakout on FPGA',
@@ -1384,7 +1358,7 @@
           'Synthesized and deployed a complete 800×600@60Hz Breakout game on FPGA hardware.',
           'Verified timing and game logic through modular testbenches and waveform simulation.'
         ],
-        github: '',
+        github: ''
       }
     };
 
@@ -1488,6 +1462,7 @@
         .map(t => `<span class="tag-pill">${t}</span>`).join('');
       document.getElementById('dossier-outcomes').innerHTML = p.outcomes
         .map(o => `<li>✦ ${o}</li>`).join('');
+
       const actions = document.getElementById('dossier-actions');
       const githubBtn = document.getElementById('dossier-github');
       if (p.github) {
@@ -1534,7 +1509,7 @@
     });
 
     /* ------------------------------------------------------------------------
-       7. EXPERIENCE TABS, SPINNING VINYL & RIBBON GUESTBOOK
+       7. EXPERIENCE TABS & CONTACT FORM
        ------------------------------------------------------------------------ */
     const bgTabs = document.querySelectorAll('.bg-tab');
     const bgPanels = document.querySelectorAll('.bg-panel');
@@ -1545,7 +1520,6 @@
         bgPanels.forEach(p => p.classList.toggle('hidden', p.id !== `panel-${target}`));
       });
     });
-
 
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
